@@ -93,13 +93,23 @@ h1,h2,h3{font-family:'Literata',Georgia,serif;font-weight:600}
 header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 nav{max-width:1240px;margin:0 auto;padding:10px max(5vw,16px);display:flex;gap:8px 24px;align-items:center;justify-content:space-between}
 .brand{font-family:'Literata',Georgia,serif;font-weight:600;font-size:22px;color:var(--ink);text-decoration:none;white-space:nowrap;margin-right:auto}
-.links{display:flex;gap:0 22px;font-size:15px;font-weight:500}
+.links{display:flex;gap:0 22px;font-size:15px;font-weight:500;align-items:center}
 .links a{padding:10px 0;text-decoration:none;white-space:nowrap}
 .links a[aria-current]{color:var(--ink)}
+.links a.navcta{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;margin-left:4px;border-radius:999px;background:#0b4f8a;color:#fff;font-weight:600}
+.links a.navcta:hover{filter:brightness(1.12);color:#fff}
+[data-theme=dark] .links a.navcta{background:#3d82c7}
+.tools{display:flex;gap:6px}
+.icon.menuBtn{display:none}
+@media(max-width:1100px){.icon.menuBtn{display:inline-flex}nav{gap:8px}.brand{font-size:21px}
+.links{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;background:var(--bg);border-bottom:1px solid var(--line);padding:6px max(5vw,16px) 12px;box-shadow:0 12px 24px rgba(0,0,0,.08)}
+header.open .links{display:flex}
+.links a{padding:12px 0;font-size:17px;border-bottom:1px solid var(--line)}
+.links a.navcta{justify-content:center;margin:10px 0 0;min-height:48px;border-bottom:0}}
 .icon{width:44px;height:44px;border-radius:8px;border:1px solid var(--line2);background:var(--card);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;color:inherit}
 .icon svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .moon{display:none}[data-theme=dark] .moon{display:block}[data-theme=dark] .sun{display:none}
-@media(max-width:640px){.links .opt{display:none}.brand{font-size:19px}.bio{flex-direction:column;align-items:flex-start}.prose{font-size:18px}}
+@media(max-width:640px){.brand{font-size:19px}.bio{flex-direction:column;align-items:flex-start}.prose{font-size:18px}}
 main{max-width:1240px;margin:0 auto;padding:clamp(40px,6vw,80px) max(5vw,16px)}
 .col{max-width:720px;margin:0 auto}
 .kicker{margin:0 0 10px;font-size:15px;color:var(--mute)}
@@ -149,7 +159,13 @@ THEME_BTN = ('<button class="icon" id="themeBtn" type="button" aria-label="Switc
              '<svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>'
              '<svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>')
 
+MENU_BTN = ('<button class="icon menuBtn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="links">'
+            '<svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>')
+
 FOOT_JS = """<script>{
+const h=document.querySelector('header'),mb=document.getElementById('menuBtn');
+mb.addEventListener('click',()=>{const o=h.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
+document.addEventListener('click',e=>{if(h.classList.contains('open')&&(!h.contains(e.target)||e.target.closest('.links a'))){h.classList.remove('open');mb.setAttribute('aria-expanded','false')}});
 const r=document.documentElement;
 document.getElementById('themeBtn').addEventListener('click',()=>{const n=r.getAttribute('data-theme')==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(e){}});
 const c=document.getElementById('copyLink');
@@ -159,10 +175,10 @@ if(c)c.addEventListener('click',()=>{const done=()=>{c.textContent='Link copied'
 
 def page(title, desc, url, body, og_type="website", current="blog", extra_head="", robots=""):
     full = SITE + url
-    links = (f'<a href="/" class="opt">Home</a>'
+    links = ('<a href="/#research">Digital health</a><a href="/#work">Work</a>'
              f'<a href="/blog/"{" aria-current=page" if current == "blog" else ""}>Blog</a>'
-             f'<a href="/#book" class="opt">Book a meeting</a>'
-             f'<a href="/#contact">Contact</a>')
+             '<a href="/#career">Career</a><a href="/#about">About</a><a href="/#contact">Contact</a>'
+             '<a href="/#book" class="navcta">Book a meeting</a>')
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -192,7 +208,7 @@ def page(title, desc, url, body, og_type="website", current="blog", extra_head="
 <style>{CSS}</style>
 </head>
 <body>
-<header><nav aria-label="Main"><a class="brand" href="/">{AUTHOR}</a><div class="links">{links}</div>{THEME_BTN}</nav></header>
+<header><nav aria-label="Main"><a class="brand" href="/">{AUTHOR}</a><div class="links" id="links">{links}</div><div class="tools">{MENU_BTN}{THEME_BTN}</div></nav></header>
 <main>{body}</main>
 <footer><div><span>© {date.today().year} {AUTHOR}</span><span><a href="/blog/feed.xml">RSS feed</a> · <a href="/#contact">Contact</a></span></div></footer>
 {FOOT_JS}
