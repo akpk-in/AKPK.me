@@ -351,7 +351,7 @@ h2{font-size:28px}
 <nav aria-label="Main">
 <a class="brand" href="#top">Arun Kumar P K</a>
 <div class="links" id="links">
-<a href="#research">Digital health</a><a href="#explore">Explore</a><a href="#work">Work</a><a href="/blog/" id="navBlog" hidden>Blog</a><a href="#career">Career</a><a href="#about">About</a><a href="#book">Book a meeting</a><a href="#contact">Contact</a>
+<a href="#research">Digital health</a><a href="#explore">Explore</a><a href="#work">Work</a><a href="/blog/" id="navBlog">Blog</a><a href="#career">Career</a><a href="#about">About</a><a href="#book">Book a meeting</a><a href="#contact">Contact</a>
 </div>
 <div class="tools">
 <button class="icon menuBtn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="links"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -1003,11 +1003,11 @@ if (BOOKING.embed) {
   $('#bk-embed').hidden = false;
   document.querySelector('.book').classList.add('has-embed');
 }
-/* latest blog posts (built from posts/ on deploy); section and menu link appear only when there are posts */
+/* latest blog posts (built from posts/ on deploy); the section appears only when there are posts */
 fetch('/blog/posts.json').then((r) => (r.ok ? r.json() : [])).then((ps) => {
   if (!Array.isArray(ps) || !ps.length) return;
   $('#ncards').innerHTML = ps.slice(0, 3).map((p) => `<a class="ncard" href="${esc(p.url)}"><span class="nd">${esc(p.nice)} · ${esc(String(p.minutes))} min read</span><h3 lang="${esc(p.lang)}">${esc(p.title)}</h3><p lang="${esc(p.lang)}">${esc(p.summary)}</p></a>`).join('');
-  $('#notes').hidden = false; $('#navBlog').hidden = false;
+  $('#notes').hidden = false;
 }).catch(() => {});
 routeHash();
 $('#yr').textContent = now.getFullYear();
