@@ -1033,6 +1033,7 @@ fetch('/blog/posts.json').then((r) => (r.ok ? r.json() : [])).then((ps) => {
   if (!Array.isArray(ps) || !ps.length) return;
   $('#ncards').innerHTML = ps.slice(0, 3).map((p) => `<a class="ncard" href="${esc(p.url)}"><span class="nd">${esc(p.nice)} · ${esc(String(p.minutes))} min read</span><h3 lang="${esc(p.lang)}">${esc(p.title)}</h3><p lang="${esc(p.lang)}">${esc(p.summary)}</p></a>`).join('');
   $('#notes').hidden = false;
+  $('#navBlog').setAttribute('href', '#notes');
 }).catch(() => {});
 routeHash();
 $('#yr').textContent = now.getFullYear();
