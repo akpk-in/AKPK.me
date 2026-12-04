@@ -254,6 +254,8 @@ footer a{color:#9cc4ec}footer a:hover{color:#fff}
 .cform textarea{resize:vertical;min-height:130px;line-height:1.5}
 .cform input:focus,.cform select:focus,.cform textarea:focus{outline:2px solid #9cc4ec;outline-offset:1px;border-color:#9cc4ec}
 .cform [aria-invalid=true]{border-color:#ff7a82}
+.cform .opt{font-weight:400;color:#9aa1ad}
+.cform ::placeholder{color:#6b7280}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px}
 .to{border:0;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .to legend{font-size:14px;font-weight:500;color:#c9ced8;padding:0;margin-bottom:6px}
@@ -553,12 +555,14 @@ h2{font-size:28px}
 <label>Your name<input id="cf-name" name="name" type="text" autocomplete="name" required maxlength="100"></label>
 <label>Your email<input id="cf-email" name="email" type="email" autocomplete="email" required maxlength="200"></label>
 </div>
+<div class="two">
+<label><span>Phone <span class="opt">(optional)</span></span><input id="cf-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" placeholder="+91 …"></label>
 <label>Topic<select id="cf-topic" name="topic">
 <option>Research collaboration</option>
-<option>Job opportunity</option>
 <option>Speaking or press</option>
 <option>Other</option>
 </select></label>
+</div>
 <label>Message<textarea id="cf-msg" name="message" rows="5" required maxlength="5000"></textarea></label>
 <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 <div class="csend"><button class="btn primary" type="submit" id="cf-btn">Send message</button><p id="cf-status" class="cstatus" role="status" aria-live="polite"></p></div>
@@ -901,10 +905,10 @@ cform.addEventListener('submit', async (e) => {
   e.preventDefault();
   const f = new FormData(cform);
   const to = f.get('to');
-  const fields = [['#cf-name', (v) => v.trim().length > 0], ['#cf-email', (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim())], ['#cf-msg', (v) => v.trim().length > 4]];
+  const fields = [['#cf-name', (v) => v.trim().length > 0], ['#cf-email', (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim())], ['#cf-msg', (v) => v.trim().length > 4], ['#cf-phone', (v) => !v.trim() || /^[+0-9 ()\-]{6,30}$/.test(v.trim())]];
   let bad = null;
   fields.forEach(([id, ok]) => { const el = $(id); const good = ok(el.value); el.setAttribute('aria-invalid', !good); if (!good && !bad) bad = el; });
-  if (bad) { cmsg('Please fill in your name, a valid email and a message.', 'err'); bad.focus(); return; }
+  if (bad) { cmsg(bad.id === 'cf-phone' ? 'Please check the phone number, or leave it blank.' : 'Please fill in your name, a valid email and a message.', 'err'); bad.focus(); return; }
   if (f.get('botcheck')) return;
   const key = CONTACT[to];
   if (!key) { cmsg('The form is being set up. Please try again later or reach me on LinkedIn.', 'err'); return; }
@@ -912,7 +916,7 @@ cform.addEventListener('submit', async (e) => {
   try {
     const r = await fetch('https://api.web3forms.com/submit', {
       method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({ access_key: key, subject: `Website: ${f.get('topic')}`, from_name: 'akpk website', name: f.get('name').trim(), email: f.get('email').trim(), replyto: f.get('email').trim(), topic: f.get('topic'), message: f.get('message').trim(), botcheck: '' })
+      body: JSON.stringify({ access_key: key, subject: `Website: ${f.get('topic')}`, from_name: 'akpk website', name: f.get('name').trim(), email: f.get('email').trim(), replyto: f.get('email').trim(), phone: f.get('phone').trim() || 'Not given', topic: f.get('topic'), message: f.get('message').trim(), botcheck: '' })
     });
     const d = await r.json().catch(() => ({}));
     if (r.ok && d.success) { cform.reset(); $$('#cform [aria-invalid]').forEach((el) => el.removeAttribute('aria-invalid')); cmsg('Message sent. I\u2019ll reply by email soon.', 'ok'); }
