@@ -246,6 +246,14 @@ footer{background:var(--foot);color:#fff}
 .k{font-size:14px;color:#9aa1ad}.v{font-size:18px;overflow-wrap:anywhere}
 footer a{color:#9cc4ec}footer a:hover{color:#fff}
 .profiles{display:flex;flex-wrap:wrap;gap:4px 18px}
+.book{display:grid;grid-template-columns:minmax(0,1fr);gap:32px;align-items:start}
+.book.has-embed{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+@media(max-width:900px){.book.has-embed{grid-template-columns:minmax(0,1fr)}}
+.bk-facts{list-style:none;margin:0 0 26px;padding:0;display:flex;flex-wrap:wrap;gap:10px 24px;color:var(--sub);font-size:16px}
+.bk-facts li{display:flex;align-items:center;gap:8px}
+.bk-facts svg{width:20px;height:20px;fill:none;stroke:var(--link);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bk-embed{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;min-height:620px}
+.bk-embed iframe{display:block;width:100%;height:680px;border:0}
 .cgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px 72px;align-items:start}
 @media(max-width:860px){.cgrid{grid-template-columns:minmax(0,1fr)}}
 .clinks{display:flex;flex-direction:column;gap:20px}
@@ -336,7 +344,7 @@ h2{font-size:28px}
 <nav aria-label="Main">
 <a class="brand" href="#top">Arun Kumar P K</a>
 <div class="links" id="links">
-<a href="#research">Digital health</a><a href="#explore">Explore</a><a href="#work">Work</a><a href="#career">Career</a><a href="#about">About</a><a href="#contact">Contact</a>
+<a href="#research">Digital health</a><a href="#explore">Explore</a><a href="#work">Work</a><a href="#career">Career</a><a href="#about">About</a><a href="#book">Book a call</a><a href="#contact">Contact</a>
 </div>
 <div class="tools">
 <button class="icon menuBtn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="links"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -537,6 +545,22 @@ h2{font-size:28px}
 </div>
 </div>
 </section>
+<section id="book" class="wrap">
+<div class="book">
+<div class="bk-text">
+<h2>Book a meeting</h2>
+<p class="lead" style="margin-bottom:22px">Pick a time for a 30-minute video call about research, collaboration or digital health work. Times show in your own time zone.</p>
+<ul class="bk-facts">
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>30 minutes</li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg>Google Meet</li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>Your time zone</li>
+</ul>
+<a class="btn primary" id="bk-open" href="#" target="_blank" rel="noopener">Choose a time</a>
+<p class="mute small" style="margin:12px 0 0">Opens my Google Calendar booking page. You'll get a calendar invite with the meeting link.</p>
+</div>
+<div class="bk-embed" id="bk-embed" hidden></div>
+</div>
+</section>
 </main>
 
 <footer id="contact">
@@ -544,7 +568,7 @@ h2{font-size:28px}
 <div class="cgrid">
 <div>
 <h2>Get in touch</h2>
-<p style="margin:0 0 32px;color:#c9ced8;max-width:30em">For research collaboration, job opportunities, speaking or press. Send a message and I'll reply by email.</p>
+<p style="margin:0 0 32px;color:#c9ced8;max-width:30em">For research collaboration, job opportunities, speaking or press. Send a message and I'll reply by email, or <a href="#book" style="color:#9cc4ec">book a 30-minute call</a>.</p>
 <div class="clinks">
 <div><div class="k">Profiles</div><div class="v profiles" id="profiles"></div></div>
 <div><div class="k">Writing</div><div class="v profiles" id="outlets"></div></div>
@@ -592,6 +616,13 @@ h2{font-size:28px}
 /* =====================================================================
    CONTENT: edit here. Changes update every section that uses them.
    ===================================================================== */
+
+/* Booking: Google Calendar appointment page.
+   link opens the page; embed (the full calendar.google.com/...appointments/schedules/... address) shows it inside the site. */
+const BOOKING = {
+  link: 'https://calendar.app.google/YYYXHsRdqi9AexYg7',
+  embed: ''
+};
 
 /* Contact form: one Web3Forms access key per inbox (get them free at web3forms.com).
    Keys are made to be public; the email addresses stay hidden. */
@@ -866,6 +897,7 @@ const INDEX = WORK.map((w) => ({ k: w.kind, t: w.t, m: w.m + (w.year ? ' · ' + 
     { k: 'Explore', t: 'When the chatbot comes after the decision', m: 'Interactive', href: '#llm' },
     { k: 'Page', t: 'Digital health research', m: 'Chatbot audit on antibiotic prescribing, LLMs in clinical training, cancer registry', href: '#research' },
     { k: 'Page', t: 'About and methods', m: 'Computational Sociologist and Critical Technology Scholar', href: '#about' },
+    { k: 'Page', t: 'Book a meeting', m: '30-minute call on Google Meet', href: '#book' },
     { k: 'Page', t: 'Contact form', m: 'Send a message, profiles and writing', href: '#contact' }
   ]);
 const modal = $('#modal'), q = $('#q'), res = $('#res');
@@ -945,6 +977,14 @@ cform.addEventListener('submit', async (e) => {
   } catch (err) { cmsg('Your message didn\u2019t send: check your connection and try again.', 'err'); }
   cbtn.disabled = false; cbtn.textContent = 'Send message';
 });
+/* booking section */
+$('#bk-open').href = BOOKING.link;
+if (BOOKING.embed) {
+  const src = BOOKING.embed + (BOOKING.embed.includes('?') ? '&' : '?') + 'gv=true';
+  $('#bk-embed').innerHTML = `<iframe src="${esc(src)}" title="Book a meeting with Arun Kumar P K" loading="lazy"></iframe>`;
+  $('#bk-embed').hidden = false;
+  document.querySelector('.book').classList.add('has-embed');
+}
 routeHash();
 $('#yr').textContent = now.getFullYear();
 }
