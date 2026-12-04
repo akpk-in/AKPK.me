@@ -48,6 +48,7 @@ TYPE    Literata for headings and long reading, Public Sans for interface
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
+@view-transition{navigation:auto}header{view-transition-name:site-header}::view-transition-old(root),::view-transition-new(root){animation-duration:.25s}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Public Sans',system-ui,sans-serif;overflow-x:clip}
 a{color:var(--link)}a:hover{color:var(--red)}

@@ -90,6 +90,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Public Sans',
 a{color:var(--link)}a:hover{color:var(--red)}
 :focus-visible{outline:3px solid var(--link);outline-offset:3px}
 h1,h2,h3{font-family:'Literata',Georgia,serif;font-weight:600}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+@view-transition{navigation:auto}header{view-transition-name:site-header}::view-transition-old(root),::view-transition-new(root){animation-duration:.25s}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
 header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 nav{max-width:1240px;margin:0 auto;padding:10px max(5vw,16px);display:flex;gap:8px 24px;align-items:center;justify-content:space-between}
 .brand{font-family:'Literata',Georgia,serif;font-weight:600;font-size:22px;color:var(--ink);text-decoration:none;white-space:nowrap;margin-right:auto}
