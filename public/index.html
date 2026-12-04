@@ -595,8 +595,8 @@ h2{font-size:28px}
 <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg>Google Meet</li>
 <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>Your time zone</li>
 </ul>
-<a class="btn primary" id="bk-open" href="#" target="_blank" rel="noopener">Choose a time</a>
-<p class="mute small" style="margin:12px 0 0">Opens my Google Calendar booking page. You'll get a calendar invite with the meeting link.</p>
+<p class="mute small bk-note" style="margin:0">After booking you'll get a calendar invite with the meeting link.</p>
+<p class="small bk-fallback" style="margin:10px 0 0"><a id="bk-open" href="#" target="_blank" rel="noopener">Calendar not showing? Open it in a new tab</a></p>
 </div>
 <div class="bk-embed" id="bk-embed" hidden></div>
 </div>
@@ -1020,6 +1020,7 @@ cform.addEventListener('submit', async (e) => {
 });
 /* booking section */
 $('#bk-open').href = BOOKING.link;
+if (!BOOKING.embed) { const bo = $('#bk-open'); bo.className = 'btn primary'; bo.textContent = 'Choose a time'; }
 if (BOOKING.embed) {
   const src = BOOKING.embed + (BOOKING.embed.includes('?') ? '&' : '?') + 'gv=true';
   $('#bk-embed').innerHTML = `<iframe src="${esc(src)}" title="Book a meeting with Arun Kumar P K" loading="lazy"></iframe>`;
