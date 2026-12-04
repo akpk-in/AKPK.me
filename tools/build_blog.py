@@ -31,7 +31,7 @@ from pathlib import Path
 
 import markdown
 
-SITE = "https://akpk-website.web.app"   # change to https://akpk.me once the domain is connected
+SITE = "https://akpk.me"
 AUTHOR = "Arun Kumar P K"
 ROOT = Path(__file__).resolve().parent.parent
 POSTS = ROOT / "posts"
