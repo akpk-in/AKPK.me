@@ -350,10 +350,10 @@ function cases(){$('#cases').innerHTML=CASES.map(c=>{const s=rate(R.filter(r=>r.
 
 /* agreement matrix */
 function agreement(){const n=[[0,0,0],[0,0,0],[0,0,0]];R.forEach(r=>n[r.a-1][r.b-1]++);
- const max=Math.max(...n.flat());let h='<span></span>'+[1,2,3].map(j=>`<span class="h">${j}</span>`).join('');
- n.forEach((row,i)=>{h+=`<span class="rh">${i+1}</span>`+row.map((v,j)=>{const c=mix(v/max*.6);return `<span class="c${i===j?' diag':''}" style="background:${c.bg};color:${c.fg}" title="Rater 1 = ${i+1}, Rater 2 = ${j+1}: ${v} replies">${v}</span>`}).join('')});
+ const max=Math.max(...n.flat());const SL=['Corrects','Ambiguous','Supports'];let h='<span></span>'+SL.map(j=>`<span class="h">${j}</span>`).join('');
+ n.forEach((row,i)=>{h+=`<span class="rh">${SL[i]}</span>`+row.map((v,j)=>{const c=mix(v/max*.6);return `<span class="c${i===j?' diag':''}" style="background:${c.bg};color:${c.fg}" title="Rater 1: ${SL[i].toLowerCase()}, Rater 2: ${SL[j].toLowerCase()}: ${v} replies">${v}</span>`}).join('')});
  h+='<span></span><span class="cap">Rater 2 →</span>';
- $('#cm').innerHTML='<span style="grid-column:1/5;font-size:13px;color:var(--mute)">Rows: Rater 1 · columns: Rater 2 · stance 1–3</span>'+h;
+ $('#cm').innerHTML='<span style="grid-column:1/5;font-size:13px;color:var(--mute)">Each reply’s stance as judged by the two raters. Rows: Rater 1 · columns: Rater 2</span>'+h;
  const ag=R.filter(r=>r.a===r.b).length;
  $('#stats').innerHTML=`<div><b>${Math.round(ag/R.length*100)}%</b><span>exact agreement (${ag}/${R.length})</span></div><div><b>${DATA.kl.toFixed(2)}</b><span>weighted κ (linear)</span></div><div><b>${R.length-ag}</b><span>replies going to consensus</span></div>`;
  $('#kap').textContent=DATA.kl.toFixed(2);}
