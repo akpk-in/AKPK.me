@@ -157,7 +157,7 @@ if(c)c.addEventListener('click',()=>{const done=()=>{c.textContent='Link copied'
 }</script>"""
 
 
-def page(title, desc, url, body, og_type="website", current="blog", extra_head=""):
+def page(title, desc, url, body, og_type="website", current="blog", extra_head="", robots=""):
     full = SITE + url
     links = (f'<a href="/" class="opt">Home</a>'
              f'<a href="/blog/"{" aria-current=page" if current == "blog" else ""}>Blog</a>'
@@ -170,7 +170,7 @@ def page(title, desc, url, body, og_type="website", current="blog", extra_head="
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
-<link rel="canonical" href="{e(full)}">
+{robots}<link rel="canonical" href="{e(full)}">
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:type" content="{og_type}">
@@ -179,6 +179,11 @@ def page(title, desc, url, body, og_type="website", current="blog", extra_head="
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@akpk_in">
 <link rel="alternate" type="application/rss+xml" title="{AUTHOR}: Blog" href="/blog/feed.xml">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1217" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='24' cy='26' r='16' fill='%231f8a5b' fill-opacity='.85'/%3E%3Ccircle cx='40' cy='26' r='16' fill='%230b4f8a' fill-opacity='.85'/%3E%3Ccircle cx='32' cy='40' r='16' fill='%23b3141f' fill-opacity='.85'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="{FONTS}" rel="stylesheet">
@@ -272,6 +277,25 @@ def main():
         [{"title": p["title"], "summary": p["summary"], "url": p["url"], "date": p["date"].isoformat(),
           "nice": fmt(p["date"]), "minutes": p["minutes"], "lang": p["lang"]} for p in posts[:6]],
         ensure_ascii=False), encoding="utf-8")
+    # sitemap (home, blog, posts) and a site-wide "page not found"
+    today = date.today().isoformat()
+    urls = [(SITE + "/", today), (SITE + "/blog/", posts[0]["date"].isoformat() if posts else today)]
+    urls += [(SITE + p["url"], p["date"].isoformat()) for p in posts]
+    (ROOT / "public" / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "".join(f"  <url><loc>{e(u)}</loc><lastmod>{d}</lastmod></url>\n" for u, d in urls) + "</urlset>\n", encoding="utf-8")
+    nf = """<div class="col" style="padding:40px 0 60px">
+<p class="kicker">Error 404</p>
+<h1>This page isn't here</h1>
+<p class="dek">The link may be old or mistyped. Try one of these instead:</p>
+<ul class="plist" style="border-top:1px solid var(--line)">
+<li><a class="pl" href="/">Home</a><p class="ps">Research, work, career and contact.</p></li>
+<li><a class="pl" href="/blog/">Blog</a><p class="ps">Notes on technology, health and society.</p></li>
+<li><a class="pl" href="/#book">Book a meeting</a><p class="ps">A 30-minute video call.</p></li>
+</ul></div>"""
+    (ROOT / "public" / "404.html").write_text(
+        page(f"Page not found | {AUTHOR}", "This page could not be found.", "/404", nf, current="", robots='<meta name="robots" content="noindex">\n'),
+        encoding="utf-8")
     print(f"built {len(posts)} post(s) into {OUT.relative_to(ROOT)}")
 
 

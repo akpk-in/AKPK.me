@@ -2,3 +2,5 @@
 node_modules/
 .DS_Store
 public/blog/
+public/sitemap.xml
+public/404.html

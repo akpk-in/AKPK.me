@@ -14,6 +14,13 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@akpk_in">
+<link rel="canonical" href="https://akpk.me/">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1217" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="Arun Kumar P K: Blog" href="/blog/feed.xml">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='24' cy='26' r='16' fill='%231f8a5b' fill-opacity='.85'/%3E%3Ccircle cx='40' cy='26' r='16' fill='%230b4f8a' fill-opacity='.85'/%3E%3Ccircle cx='32' cy='40' r='16' fill='%23b3141f' fill-opacity='.85'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -62,6 +69,8 @@ nav{max-width:1240px;margin:0 auto;padding:10px max(5vw,16px);display:flex;flex-
 .brand{font-family:'Literata',Georgia,serif;font-weight:600;font-size:24px;color:var(--ink);text-decoration:none;white-space:nowrap}
 .links{display:flex;gap:0 22px;font-size:15px;font-weight:500;align-items:center}
 .links a{padding:10px 0;text-decoration:none;white-space:nowrap}
+.links a.navcta{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;margin-left:4px;border-radius:999px;background:var(--blue);color:#fff;font-weight:600}
+.links a.navcta:hover{filter:brightness(1.12);color:#fff}
 .tools{display:flex;gap:6px}
 .icon{width:44px;height:44px;border-radius:8px;border:1px solid var(--line2);background:var(--card);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
 .icon:hover{border-color:var(--link)}
@@ -74,6 +83,7 @@ nav{flex-wrap:nowrap;gap:8px}
 .brand{font-size:21px;margin-right:auto}
 .links{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;background:var(--bg);border-bottom:1px solid var(--line);padding:6px max(5vw,16px) 12px;box-shadow:0 12px 24px rgba(0,0,0,.08)}
 header.open .links{display:flex}
+.links a.navcta{justify-content:center;margin:10px 0 0;min-height:48px;border-bottom:0}
 .links a{padding:12px 0;font-size:17px;border-bottom:1px solid var(--line)}
 .links a:last-child{border-bottom:0}
 }
@@ -247,6 +257,8 @@ header.open .links{display:flex}
 .kv p{margin:0;color:var(--sub);font-size:15px}
 /* footer */
 footer{background:var(--foot);color:#fff}
+.fnav{border-top:1px solid #3d424d;padding-top:20px;margin-top:48px;display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;align-items:center;font-size:14px;color:#9aa1ad}
+.fnav nav{display:flex;flex-wrap:wrap;gap:6px 20px}.fnav a{color:#c9ced8;text-decoration:none;padding:6px 0}.fnav a:hover{color:#fff;text-decoration:underline}
 .k{font-size:14px;color:#9aa1ad}.v{font-size:18px;overflow-wrap:anywhere}
 footer a{color:#9cc4ec}footer a:hover{color:#fff}
 .profiles{display:flex;flex-wrap:wrap;gap:4px 18px}
@@ -358,7 +370,7 @@ h2{font-size:28px}
 <nav aria-label="Main">
 <a class="brand" href="#top">Arun Kumar P K</a>
 <div class="links" id="links">
-<a href="#research">Digital health</a><a href="#explore">Explore</a><a href="#work">Work</a><a href="/blog/" id="navBlog">Blog</a><a href="#career">Career</a><a href="#about">About</a><a href="#book">Book a meeting</a><a href="#contact">Contact</a>
+<a href="#research">Digital health</a><a href="#work">Work</a><a href="/blog/" id="navBlog">Blog</a><a href="#career">Career</a><a href="#about">About</a><a href="#contact">Contact</a><a href="#book" class="navcta">Book a meeting</a>
 </div>
 <div class="tools">
 <button class="icon menuBtn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="links"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -374,7 +386,7 @@ h2{font-size:28px}
 <div class="idrow"><img class="avatar" src="avatar.jpg" alt="Arun Kumar P K" width="320" height="320" decoding="async"><h1 class="name">Arun Kumar P K</h1></div>
 <p class="role">Computational Sociologist and Critical Technology Scholar</p>
 <p class="statement">I investigate how algorithms and digital infrastructures, from AI to platform economies, reshape rights and equity in the Global South.</p>
-<p class="lede">I combine fieldwork, data analysis and critical theory. My recent work is in digital health: a blinded audit of how ChatGPT, Claude and Gemini respond when asked to justify antibiotic prescribing errors, how clinical trainees use LLMs, and consent and data governance for a community cancer registry in Kerala.</p>
+<p class="lede">I combine fieldwork, data analysis and critical theory. My current focus is digital health: how large language models enter clinical reasoning, and how health data can be governed fairly.</p>
 <div class="row" style="gap:12px">
 <a class="btn primary" href="#research">See my digital health research</a>
 <a class="btn ghost" href="#contact">Get in touch</a>
@@ -623,7 +635,7 @@ h2{font-size:28px}
 <div class="csend"><button class="btn primary" type="submit" id="cf-btn">Send message</button><p id="cf-status" class="cstatus" role="status" aria-live="polite"></p></div>
 </form>
 </div>
-<div style="border-top:1px solid #3d424d;padding-top:20px;margin-top:48px;font-size:14px;color:#9aa1ad">© <span id="yr">2026</span> Arun Kumar P K</div>
+<div class="fnav"><span>© <span id="yr">2026</span> Arun Kumar P K</span><nav aria-label="Footer"><a href="#research">Digital health</a><a href="/blog/">Blog</a><a href="#book">Book a meeting</a><a href="/blog/feed.xml">RSS</a><a href="#top">Back to top ↑</a></nav></div>
 </div>
 </footer>
 
