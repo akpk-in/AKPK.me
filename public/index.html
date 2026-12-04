@@ -585,8 +585,8 @@ h2{font-size:28px}
 /* Contact form: one Web3Forms access key per inbox (get them free at web3forms.com).
    Keys are made to be public; the email addresses stay hidden. */
 const CONTACT = {
-  official: '81ff9def-6e7c-45dc-9810-d5a2b69164de',
-  personal: ''
+  official: '',
+  personal: '28cd29b8-4f77-4b43-a2ce-b7cd9f721de4'
 };
 
 /* Profile links for the footer. Paste a URL between the quotes to show it. */
@@ -912,7 +912,7 @@ cform.addEventListener('submit', async (e) => {
   try {
     const r = await fetch('https://api.web3forms.com/submit', {
       method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({ access_key: key, subject: `Website: ${f.get('topic')} (${to})`, from_name: 'akpk website', name: f.get('name').trim(), email: f.get('email').trim(), replyto: f.get('email').trim(), topic: f.get('topic'), message: f.get('message').trim(), botcheck: '' })
+      body: JSON.stringify({ access_key: key, subject: `Website: ${f.get('topic')}`, from_name: 'akpk website', name: f.get('name').trim(), email: f.get('email').trim(), replyto: f.get('email').trim(), topic: f.get('topic'), message: f.get('message').trim(), botcheck: '' })
     });
     const d = await r.json().catch(() => ({}));
     if (r.ok && d.success) { cform.reset(); $$('#cform [aria-invalid]').forEach((el) => el.removeAttribute('aria-invalid')); cmsg('Message sent. I\u2019ll reply by email soon.', 'ok'); }
