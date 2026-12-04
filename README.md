@@ -1,5 +1,7 @@
 # Arun Kumar P K: personal website
 
+**Start here: [SITE-GUIDE.md](SITE-GUIDE.md)** explains where every part of the site lives, how updates go live, and what to do if something breaks.
+
 The site lives in `public/`. Every push to `main` can deploy automatically to Firebase Hosting once GitHub is connected (see *Automatic deploys* below).
 
 A single static page. No build step, no dependencies. Open `index.html` in a browser to preview it.
