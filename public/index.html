@@ -269,7 +269,8 @@ footer a{color:#9cc4ec}footer a:hover{color:#fff}
 .bk-facts li{display:flex;align-items:center;gap:8px}
 .bk-facts svg{width:20px;height:20px;fill:none;stroke:var(--link);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .bk-embed{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;min-height:620px}
-.bk-embed iframe{display:block;width:100%;height:680px;border:0}
+.bk-embed iframe{display:block;width:100%;height:700px;border:0}
+@media(max-width:600px){.bk-embed{margin:0 -8px}.bk-embed iframe{height:760px}}
 .ncards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
 .ncard{display:flex;flex-direction:column;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:22px;text-decoration:none;color:var(--ink);transition:border-color .2s,transform .2s}
 .ncard:hover{border-color:var(--link);transform:translateY(-2px);color:var(--ink)}
@@ -656,8 +657,8 @@ h2{font-size:28px}
 /* Booking: Google Calendar appointment page.
    link opens the page; embed (the full calendar.google.com/...appointments/schedules/... address) shows it inside the site. */
 const BOOKING = {
-  link: 'https://calendar.app.google/YYYXHsRdqi9AexYg7',
-  embed: ''
+  link: 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ3kuB4lfrZvjeF0Jrj5wpAfvCcanlHBzqkta2DRE70QULZsbWtjw83nUxBQ2loRcdmlH2kASKAh',
+  embed: 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ3kuB4lfrZvjeF0Jrj5wpAfvCcanlHBzqkta2DRE70QULZsbWtjw83nUxBQ2loRcdmlH2kASKAh'
 };
 
 /* Contact form: one Web3Forms access key per inbox (get them free at web3forms.com).
