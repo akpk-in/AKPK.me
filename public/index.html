@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Arun Kumar P K","image":"https://akpk-website.web.app/photo.jpg","url":"https://akpk-website.web.app/","jobTitle":"Computational Sociologist and Critical Technology Scholar","affiliation":{"@type":"Organization","name":"Centre for Digitalisation, AI and Society, Ashoka University"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"Jawaharlal Nehru University"},{"@type":"CollegeOrUniversity","name":"Cochin University of Science and Technology"}],"address":{"@type":"PostalAddress","addressRegion":"Kerala","addressCountry":"IN"},"email":"mailto:arun.kumar@ashoka.edu.in","sameAs":["https://www.ashoka.edu.in/profile/arun-kumar-pk/","https://www.linkedin.com/in/akpk","https://x.com/akpk_in","https://www.instagram.com/akpk.me","https://thewire.in/author/akpk","https://www.newindianexpress.com/author/arun-kumar-pk","https://truecopythink.media/contributor/arun-kumar-pk"]}
+{"@context":"https://schema.org","@type":"Person","name":"Arun Kumar P K","image":"https://akpk-website.web.app/photo.jpg","url":"https://akpk-website.web.app/","jobTitle":"Computational Sociologist and Critical Technology Scholar","affiliation":{"@type":"Organization","name":"Centre for Digitalisation, AI and Society, Ashoka University"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"Jawaharlal Nehru University"},{"@type":"CollegeOrUniversity","name":"Cochin University of Science and Technology"}],"address":{"@type":"PostalAddress","addressRegion":"Kerala","addressCountry":"IN"},"sameAs":["https://www.ashoka.edu.in/profile/arun-kumar-pk/","https://www.linkedin.com/in/akpk","https://x.com/akpk_in","https://www.instagram.com/akpk.me","https://thewire.in/author/akpk","https://www.newindianexpress.com/author/arun-kumar-pk","https://truecopythink.media/contributor/arun-kumar-pk"]}
 </script>
 <script>
 /* Pick light/dark before paint: saved choice, else the device setting */
@@ -244,6 +244,10 @@ footer{background:var(--foot);color:#fff}
 .k{font-size:14px;color:#9aa1ad}.v{font-size:18px;overflow-wrap:anywhere}
 footer a{color:#9cc4ec}footer a:hover{color:#fff}
 .profiles{display:flex;flex-wrap:wrap;gap:4px 18px}
+.reveal,.copy{min-height:44px;padding:0 16px;border-radius:6px;border:1px solid #4a5160;background:transparent;color:#fff;font-size:15px;font-weight:500;cursor:pointer}
+.reveal:hover,.copy:hover{border-color:#9cc4ec;color:#9cc4ec}
+.mail .got{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.copy{min-height:36px;padding:0 12px;font-size:13px}
 /* search */
 .modal{position:fixed;inset:0;z-index:50;background:rgba(10,12,16,.55);display:none;align-items:flex-start;justify-content:center;padding:10vh 16px 16px}
 .modal.open{display:flex}
@@ -514,8 +518,8 @@ h2{font-size:28px}
 <h2>Get in touch</h2>
 <p style="margin:0 0 32px;color:#c9ced8;max-width:34em">For research collaboration, speaking or press. Email me for a full CV.</p>
 <div class="grid4" style="margin-bottom:48px">
-<div><div class="k">Work email</div><div class="v"><a href="mailto:arun.kumar@ashoka.edu.in">arun.kumar@ashoka.edu.in</a></div></div>
-<div><div class="k">Personal email</div><div class="v"><a href="mailto:akpk.in@gmail.com">akpk.in@gmail.com</a></div></div>
+<div><div class="k">Work email</div><div class="v mail" data-e="bmkudWRlLmFrb2hzYUByYW11ay5udXJh"><button type="button" class="reveal">Show email address</button></div></div>
+<div><div class="k">Personal email</div><div class="v mail" data-e="bW9jLmxpYW1nQG5pLmtwa2E="><button type="button" class="reveal">Show email address</button></div></div>
 <div><div class="k">Profiles</div><div class="v profiles" id="profiles"></div></div>
 <div><div class="k">Writing</div><div class="v profiles" id="outlets"></div></div>
 <div><div class="k">Based in</div><div class="v">Kerala, India</div></div>
@@ -804,7 +808,7 @@ const INDEX = WORK.map((w) => ({ k: w.kind, t: w.t, m: w.m + (w.year ? ' · ' + 
     { k: 'Explore', t: 'When the chatbot comes after the decision', m: 'Interactive', href: '#llm' },
     { k: 'Page', t: 'Digital health research', m: 'Chatbot audit on antibiotic prescribing, LLMs in clinical training, cancer registry', href: '#research' },
     { k: 'Page', t: 'About and methods', m: 'Computational Sociologist and Critical Technology Scholar', href: '#about' },
-    { k: 'Page', t: 'Contact and email', m: 'arun.kumar@ashoka.edu.in', href: '#contact' }
+    { k: 'Page', t: 'Contact and email', m: 'Email, profiles and writing', href: '#contact' }
   ]);
 const modal = $('#modal'), q = $('#q'), res = $('#res');
 let hIx = 0, lastFocus = null;
@@ -836,6 +840,19 @@ const hdr = document.querySelector('header'), menuBtn = $('#menuBtn');
 menuBtn.addEventListener('click', () => { const o = hdr.classList.toggle('open'); menuBtn.setAttribute('aria-expanded', o); });
 $('#links').addEventListener('click', (e) => { if (e.target.closest('a')) { hdr.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); } });
 document.addEventListener('click', (e) => { if (hdr.classList.contains('open') && !hdr.contains(e.target)) { hdr.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); } });
+/* email: stored encoded so bots that scrape the page never see the address; shown on click */
+$$('.mail').forEach((box) => {
+  box.querySelector('.reveal').addEventListener('click', () => {
+    const e = atob(box.dataset.e).split('').reverse().join('');
+    box.innerHTML = `<span class="got"><a href="mailto:${esc(e)}">${esc(e)}</a><button type="button" class="copy">Copy</button></span>`;
+    const c = box.querySelector('.copy');
+    c.addEventListener('click', () => {
+      const done = () => { c.textContent = 'Copied'; setTimeout(() => { c.textContent = 'Copy'; }, 1600); };
+      try { navigator.clipboard.writeText(e).then(done, () => { c.textContent = 'Select and copy'; }); } catch (err) { c.textContent = 'Select and copy'; }
+    });
+    box.querySelector('a').focus();
+  });
+});
 routeHash();
 $('#yr').textContent = now.getFullYear();
 }
