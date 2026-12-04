@@ -51,7 +51,10 @@ def parse(path):
         for line in m.group(1).splitlines():
             if ":" in line:
                 k, v = line.split(":", 1)
-                meta[k.strip().lower()] = v.strip().strip('"').strip("'")
+                v = v.strip()
+                if len(v) >= 2 and v[0] == v[-1] and v[0] in "\"'":
+                    v = v[1:-1]
+                meta[k.strip().lower()] = v
         body = m.group(2)
     fm = re.match(r"^(\d{4}-\d{2}-\d{2})-(.+)\.md$", path.name)
     if not fm:
@@ -63,7 +66,7 @@ def parse(path):
     slug = re.sub(r"[^a-z0-9-]+", "-", fm.group(2).lower()).strip("-")
     md = markdown.Markdown(extensions=["extra", "sane_lists", "smarty"])
     body_html = md.convert(body)
-    words = len(re.findall(r"\w+", body))
+    words = len(re.sub(r"[#>*_`\-]+", " ", body).split())  # split on spaces: works for Malayalam too
     title = meta.get("title") or slug.replace("-", " ").capitalize()
     summary = meta.get("summary") or re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", body_html))[:180].rsplit(" ", 1)[0] + "…"
     return {
@@ -105,7 +108,8 @@ h1{font-size:clamp(32px,4.6vw,48px);line-height:1.12;margin:0 0 14px;text-wrap:b
 .dek{font-size:20px;line-height:1.5;color:var(--sub);margin:0 0 22px}
 .meta{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px;color:var(--mute);padding-bottom:22px;border-bottom:1px solid var(--line);margin-bottom:32px}
 .tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;background:var(--hi);color:var(--link)}
-.prose{font:19px/1.75 'Literata',Georgia,serif}
+.prose{font:19px/1.75 'Literata',Georgia,serif;overflow-wrap:break-word}
+.col,h1,.dek,.pl,.ps{overflow-wrap:break-word}
 .prose[lang=ml],h1[lang=ml],.dek[lang=ml],.pl[lang=ml]{font-family:'Noto Serif Malayalam','Literata',serif}
 .prose p,.prose ul,.prose ol,.prose blockquote,.prose pre,.prose table{margin:0 0 1.2em}
 .prose h2{font-size:28px;line-height:1.25;margin:1.6em 0 .5em}
