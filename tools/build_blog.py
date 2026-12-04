@@ -200,7 +200,6 @@ def post_page(p, newer, older):
     full = SITE + p["url"]
     tags = "".join(f'<span class="tag">{e(t)}</span>' for t in p["tags"])
     share = (f'<div class="share"><span>Share</span>'
-             f'<a class="sbtn" href="https://www.linkedin.com/sharing/share-offsite/?url={e(full)}" target="_blank" rel="noopener">LinkedIn</a>'
              f'<a class="sbtn" href="https://x.com/intent/post?url={e(full)}&amp;text={e(p["title"])}" target="_blank" rel="noopener">X</a>'
              f'<a class="sbtn" href="https://wa.me/?text={e(p["title"] + " " + full)}" target="_blank" rel="noopener">WhatsApp</a>'
              f'<button class="sbtn" type="button" id="copyLink">Copy link</button></div>')
