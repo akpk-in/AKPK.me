@@ -38,6 +38,7 @@ TYPE    Literata for headings and long reading, Public Sans for interface
 :root{--bg:#fff;--ink:#15171c;--sub:#3d424d;--mute:#5b616e;--line:#dde1e7;--line2:#c9ced8;--link:#0b4f8a;--blue:#0b4f8a;--green:#1a7a50;--red:#b3141f;--tint:#f4f6f8;--card:#fff;--band:#0b4f8a;--foot:#15171c;--hi:rgba(11,79,138,.10);--fF:rgba(31,138,91,.16);--fC:rgba(11,79,138,.16);--fR:rgba(179,20,31,.13);color-scheme:light}
 :root[data-theme=dark]{--bg:#0f1217;--ink:#e8eaee;--sub:#bcc1cb;--mute:#9aa1ad;--line:#272c35;--line2:#363c47;--link:#8cbcf0;--blue:#3d82c7;--green:#6fd3a3;--red:#ff7a82;--tint:#151920;--card:#1b2028;--band:#0b3a66;--foot:#08090c;--hi:rgba(140,188,240,.13);--fF:rgba(111,211,163,.2);--fC:rgba(140,188,240,.17);--fR:rgba(255,122,130,.14);color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Public Sans',system-ui,sans-serif;overflow-x:clip}
@@ -244,10 +245,27 @@ footer{background:var(--foot);color:#fff}
 .k{font-size:14px;color:#9aa1ad}.v{font-size:18px;overflow-wrap:anywhere}
 footer a{color:#9cc4ec}footer a:hover{color:#fff}
 .profiles{display:flex;flex-wrap:wrap;gap:4px 18px}
-.reveal,.copy{min-height:44px;padding:0 16px;border-radius:6px;border:1px solid #4a5160;background:transparent;color:#fff;font-size:15px;font-weight:500;cursor:pointer}
-.reveal:hover,.copy:hover{border-color:#9cc4ec;color:#9cc4ec}
-.mail .got{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
-.copy{min-height:36px;padding:0 12px;font-size:13px}
+.cgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px 72px;align-items:start}
+@media(max-width:860px){.cgrid{grid-template-columns:minmax(0,1fr)}}
+.clinks{display:flex;flex-direction:column;gap:20px}
+.cform{display:flex;flex-direction:column;gap:16px;background:#1d222b;border:1px solid #2f3541;border-radius:10px;padding:clamp(18px,2.6vw,28px)}
+.cform label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500;color:#c9ced8}
+.cform input,.cform select,.cform textarea{font:16px 'Public Sans',sans-serif;color:#fff;background:#11151b;border:1px solid #3a414e;border-radius:6px;padding:11px 12px;min-height:46px;width:100%}
+.cform textarea{resize:vertical;min-height:130px;line-height:1.5}
+.cform input:focus,.cform select:focus,.cform textarea:focus{outline:2px solid #9cc4ec;outline-offset:1px;border-color:#9cc4ec}
+.cform [aria-invalid=true]{border-color:#ff7a82}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px}
+.to{border:0;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.to legend{font-size:14px;font-weight:500;color:#c9ced8;padding:0;margin-bottom:6px}
+.to label{flex-direction:row;align-items:flex-start;gap:10px;border:1px solid #3a414e;border-radius:8px;padding:12px;cursor:pointer;background:#11151b}
+.to label:has(input:checked){border-color:#9cc4ec;background:rgba(156,196,236,.1)}
+.to input{width:18px;height:18px;min-height:0;margin:2px 0 0;accent-color:#9cc4ec;flex:none}
+.to b{display:block;color:#fff;font-size:15px}.to small{display:block;color:#9aa1ad;font-size:13px;font-weight:400}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.csend{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px}
+.cstatus{margin:0;font-size:15px;color:#c9ced8;flex:1 1 220px}
+.cstatus.ok{color:#6fd3a3}.cstatus.err{color:#ff9aa1}
+#cf-btn[disabled]{opacity:.6;cursor:wait}
 /* search */
 .modal{position:fixed;inset:0;z-index:50;background:rgba(10,12,16,.55);display:none;align-items:flex-start;justify-content:center;padding:10vh 16px 16px}
 .modal.open{display:flex}
@@ -515,16 +533,38 @@ h2{font-size:28px}
 
 <footer id="contact">
 <div class="wrap" style="padding-bottom:32px">
+<div class="cgrid">
+<div>
 <h2>Get in touch</h2>
-<p style="margin:0 0 32px;color:#c9ced8;max-width:34em">For research collaboration, speaking or press. Email me for a full CV.</p>
-<div class="grid4" style="margin-bottom:48px">
-<div><div class="k">Work email</div><div class="v mail" data-e="bmkudWRlLmFrb2hzYUByYW11ay5udXJh"><button type="button" class="reveal">Show email address</button></div></div>
-<div><div class="k">Personal email</div><div class="v mail" data-e="bW9jLmxpYW1nQG5pLmtwa2E="><button type="button" class="reveal">Show email address</button></div></div>
+<p style="margin:0 0 32px;color:#c9ced8;max-width:30em">For research collaboration, job opportunities, speaking or press. Send a message and I'll reply by email.</p>
+<div class="clinks">
 <div><div class="k">Profiles</div><div class="v profiles" id="profiles"></div></div>
 <div><div class="k">Writing</div><div class="v profiles" id="outlets"></div></div>
 <div><div class="k">Based in</div><div class="v">Kerala, India</div></div>
 </div>
-<div style="border-top:1px solid #3d424d;padding-top:20px;font-size:14px;color:#9aa1ad">© <span id="yr">2026</span> Arun Kumar P K</div>
+</div>
+<form id="cform" class="cform" novalidate>
+<fieldset class="to">
+<legend>Send to</legend>
+<label><input type="radio" name="to" value="official" checked><span><b>Official</b><small>Ashoka University email</small></span></label>
+<label><input type="radio" name="to" value="personal"><span><b>Personal</b><small>Personal email</small></span></label>
+</fieldset>
+<div class="two">
+<label>Your name<input id="cf-name" name="name" type="text" autocomplete="name" required maxlength="100"></label>
+<label>Your email<input id="cf-email" name="email" type="email" autocomplete="email" required maxlength="200"></label>
+</div>
+<label>Topic<select id="cf-topic" name="topic">
+<option>Research collaboration</option>
+<option>Job opportunity</option>
+<option>Speaking or press</option>
+<option>Other</option>
+</select></label>
+<label>Message<textarea id="cf-msg" name="message" rows="5" required maxlength="5000"></textarea></label>
+<input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div class="csend"><button class="btn primary" type="submit" id="cf-btn">Send message</button><p id="cf-status" class="cstatus" role="status" aria-live="polite"></p></div>
+</form>
+</div>
+<div style="border-top:1px solid #3d424d;padding-top:20px;margin-top:48px;font-size:14px;color:#9aa1ad">© <span id="yr">2026</span> Arun Kumar P K</div>
 </div>
 </footer>
 
@@ -541,6 +581,13 @@ h2{font-size:28px}
 /* =====================================================================
    CONTENT: edit here. Changes update every section that uses them.
    ===================================================================== */
+
+/* Contact form: one Web3Forms access key per inbox (get them free at web3forms.com).
+   Keys are made to be public; the email addresses stay hidden. */
+const CONTACT = {
+  official: '81ff9def-6e7c-45dc-9810-d5a2b69164de',
+  personal: ''
+};
 
 /* Profile links for the footer. Paste a URL between the quotes to show it. */
 const PROFILES = [
@@ -808,7 +855,7 @@ const INDEX = WORK.map((w) => ({ k: w.kind, t: w.t, m: w.m + (w.year ? ' · ' + 
     { k: 'Explore', t: 'When the chatbot comes after the decision', m: 'Interactive', href: '#llm' },
     { k: 'Page', t: 'Digital health research', m: 'Chatbot audit on antibiotic prescribing, LLMs in clinical training, cancer registry', href: '#research' },
     { k: 'Page', t: 'About and methods', m: 'Computational Sociologist and Critical Technology Scholar', href: '#about' },
-    { k: 'Page', t: 'Contact and email', m: 'Email, profiles and writing', href: '#contact' }
+    { k: 'Page', t: 'Contact form', m: 'Send a message, profiles and writing', href: '#contact' }
   ]);
 const modal = $('#modal'), q = $('#q'), res = $('#res');
 let hIx = 0, lastFocus = null;
@@ -840,18 +887,38 @@ const hdr = document.querySelector('header'), menuBtn = $('#menuBtn');
 menuBtn.addEventListener('click', () => { const o = hdr.classList.toggle('open'); menuBtn.setAttribute('aria-expanded', o); });
 $('#links').addEventListener('click', (e) => { if (e.target.closest('a')) { hdr.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); } });
 document.addEventListener('click', (e) => { if (hdr.classList.contains('open') && !hdr.contains(e.target)) { hdr.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); } });
-/* email: stored encoded so bots that scrape the page never see the address; shown on click */
-$$('.mail').forEach((box) => {
-  box.querySelector('.reveal').addEventListener('click', () => {
-    const e = atob(box.dataset.e).split('').reverse().join('');
-    box.innerHTML = `<span class="got"><a href="mailto:${esc(e)}">${esc(e)}</a><button type="button" class="copy">Copy</button></span>`;
-    const c = box.querySelector('.copy');
-    c.addEventListener('click', () => {
-      const done = () => { c.textContent = 'Copied'; setTimeout(() => { c.textContent = 'Copy'; }, 1600); };
-      try { navigator.clipboard.writeText(e).then(done, () => { c.textContent = 'Select and copy'; }); } catch (err) { c.textContent = 'Select and copy'; }
+/* contact form: sends through Web3Forms; addresses never appear in the page */
+const cform = $('#cform'), cbtn = $('#cf-btn'), cstat = $('#cf-status');
+/* show the Official / Personal choice only for inboxes that have a key */
+const inboxes = ['official', 'personal'].filter((k) => CONTACT[k]);
+if (inboxes.length < 2) {
+  $('#cform .to').hidden = true;
+  const only = cform.querySelector(`input[name=to][value=${inboxes[0] || 'official'}]`);
+  if (only) only.checked = true;
+}
+function cmsg(t, k) { cstat.textContent = t; cstat.className = 'cstatus' + (k ? ' ' + k : ''); }
+cform.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const f = new FormData(cform);
+  const to = f.get('to');
+  const fields = [['#cf-name', (v) => v.trim().length > 0], ['#cf-email', (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim())], ['#cf-msg', (v) => v.trim().length > 4]];
+  let bad = null;
+  fields.forEach(([id, ok]) => { const el = $(id); const good = ok(el.value); el.setAttribute('aria-invalid', !good); if (!good && !bad) bad = el; });
+  if (bad) { cmsg('Please fill in your name, a valid email and a message.', 'err'); bad.focus(); return; }
+  if (f.get('botcheck')) return;
+  const key = CONTACT[to];
+  if (!key) { cmsg('The form is being set up. Please try again later or reach me on LinkedIn.', 'err'); return; }
+  cbtn.disabled = true; cbtn.textContent = 'Sending\u2026'; cmsg('');
+  try {
+    const r = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ access_key: key, subject: `Website: ${f.get('topic')} (${to})`, from_name: 'akpk website', name: f.get('name').trim(), email: f.get('email').trim(), replyto: f.get('email').trim(), topic: f.get('topic'), message: f.get('message').trim(), botcheck: '' })
     });
-    box.querySelector('a').focus();
-  });
+    const d = await r.json().catch(() => ({}));
+    if (r.ok && d.success) { cform.reset(); $$('#cform [aria-invalid]').forEach((el) => el.removeAttribute('aria-invalid')); cmsg('Message sent. I\u2019ll reply by email soon.', 'ok'); }
+    else cmsg('Your message didn\u2019t send. Please try again in a minute, or reach me on LinkedIn.', 'err');
+  } catch (err) { cmsg('Your message didn\u2019t send: check your connection and try again.', 'err'); }
+  cbtn.disabled = false; cbtn.textContent = 'Send message';
 });
 routeHash();
 $('#yr').textContent = now.getFullYear();
