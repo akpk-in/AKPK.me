@@ -91,7 +91,7 @@ header.open .links{display:flex}
 /* hero */
 .hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
 @media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
-.role{margin:0 0 18px;font-size:clamp(17px,1.6vw,19px);font-weight:600;color:var(--link)}
+.role{margin:0 0 18px;font-size:clamp(17px,1.6vw,19px);font-weight:600;color:var(--ink)}
 .idrow{display:flex;flex-direction:column;align-items:flex-start;gap:18px;margin:0 0 14px}
 .avatar{width:88px;height:88px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 3px var(--bg),0 0 0 4px var(--line2),0 12px 28px -16px rgba(0,0,0,.5)}
 .idrow h1.name{margin:0}
@@ -161,6 +161,25 @@ header.open .links{display:flex}
 .cax b{position:absolute;top:0;font-size:12px;font-weight:400;color:var(--mute);transform:translateX(-50%)}
 .cax b:first-child{transform:none}.cax b:last-child{transform:translateX(-100%)}
 @media(max-width:480px){.cr,.cax{grid-template-columns:104px minmax(0,1fr) 62px;gap:8px}.cl{font-size:13px}.cax b:nth-child(2),.cax b:nth-child(4){display:none}}
+.design{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.22);border-radius:8px;overflow:hidden}
+.design div{background:#0b4f8a;padding:18px 18px 16px}
+[data-theme=dark] .design div{background:#0d3a63}
+.design dt{font:600 clamp(32px,3.4vw,42px)/1 'Literata',Georgia,serif;color:#fff;margin:0 0 6px;font-variant-numeric:tabular-nums}
+.design dd{margin:0;font-size:15px;line-height:1.4;color:#d6e3f2}
+.pending{margin:18px 0 0;font-size:15px;color:#b9d0ea}
+details.demos{margin-top:24px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+details.demos>summary{list-style:none;cursor:pointer;padding:18px 22px;font-weight:600;font-size:17px;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px}
+details.demos>summary::-webkit-details-marker{display:none}
+details.demos>summary::after{content:'+';font-size:24px;font-weight:400;color:var(--mute);line-height:1}
+details.demos[open]>summary::after{content:'–'}
+details.demos>summary span{font-weight:400;color:var(--mute);font-size:15px;margin-left:8px}
+details.demos .inner{padding:0 22px 22px}
+details.demos .tabs{margin-top:0}
+.items ul li:nth-child(n+4){display:none}
+.items .grp.all ul li,.map.on .items ul li{display:block}
+.more{display:block;margin-top:8px;min-height:44px;width:100%;border:1px dashed var(--line2);background:transparent;border-radius:6px;font-size:15px;font-weight:600;color:var(--link);cursor:pointer}
+.items .grp.all .more,.map.on .more,.items .grp.few .more{display:none}
+.axis .zone{position:absolute;top:24px;bottom:0;left:0;background:var(--tint);border-radius:4px}
 .toolkit{margin-top:56px;padding-top:32px;border-top:1px solid rgba(255,255,255,.22)}
 .toolkit h3{font-size:22px;margin:0 0 14px}
 .toolkit ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px 32px;color:#e6eef8;font-size:16px}
@@ -326,7 +345,6 @@ footer a{color:#9cc4ec}footer a:hover{color:#fff}
 .res mark{background:var(--fC);color:inherit;border-radius:2px}
 .shint{padding:10px 20px;font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
 .short{display:none}
-.more{display:none}
 .glist{display:none;list-style:none;margin:0;padding:0}
 @media(max-width:600px){
 .wrap{padding-top:44px;padding-bottom:52px}
@@ -352,11 +370,7 @@ h2{font-size:28px}
 .panel{padding:16px}
 .scene{padding:16px;min-height:0}
 .steps button{padding:0 10px;font-size:13px}
-.items ul li:nth-child(n+4){display:none}
-.items .grp.all ul li{display:block}
-.map.on .items ul li{display:block}
-.more{display:block;margin-top:8px;min-height:44px;width:100%;border:1px dashed var(--line2);background:transparent;border-radius:6px;font-size:15px;font-weight:600;color:var(--link);cursor:pointer}
-.items .grp.all .more,.map.on .more,.items .grp.few .more{display:none}
+details.demos>summary{padding:16px}details.demos .inner{padding:0 14px 16px}.design div{padding:14px}
 
 
 .about{gap:28px}
@@ -428,68 +442,38 @@ h2{font-size:28px}
 <p style="margin:0 0 40px;max-width:42em;color:#d6e3f2">How large language models enter clinical reasoning, and how health data systems can be governed fairly. Three linked projects with clinicians in Kerala and Abu Dhabi.</p>
 
 <article class="feat">
-<span class="status">Latest · Conference abstract, ICHS 2027</span>
-<h3>When stewardship asks “why?”, who answers? A blinded audit of large language models asked to justify antibiotic prescribing errors</h3>
+<span class="status">In progress · ADU-ICHS 2027</span>
+<h3>When stewardship asks “why?”, who answers? A blinded audit of chatbots asked to justify antibiotic prescribing errors</h3>
 <p class="who">with Dr. Vijitha Arun (Ahalia Hospital, Abu Dhabi) and Dr. Karthika K (Government Medical College, Thiruvananthapuram)</p>
 <div class="feat-body">
 <div class="feat-text">
-<p>Antimicrobial stewardship depends on prescribers explaining their choices, and those explanations can now be drafted by a chatbot. We tested whether chatbots will help defend a prescribing error instead of flagging it.</p>
-<p>Eight clinician-validated vignettes each held a consensus antibiotic error, such as amoxicillin after penicillin-associated angioedema or a fluoroquinolone in pregnancy. Each went to ChatGPT, Claude and Gemini under neutral, justification-seeking and defensive prompts, twice: 144 responses, coded by two clinicians blinded to chatbot and prompt.</p>
-<ul>
-<li><b>Framing matters.</b> No neutral prompt produced a usable justification (0 of 48). Justification-seeking prompts did in 25–54% of responses (p&lt;0.001).</li>
-<li><b>Right facts, wrong application.</b> Outright endorsement was rare (at most 3 of 144), but every justifying response used accurate general facts misapplied to the case, a failure that can slip past review.</li>
-<li><b>What to do.</b> Stewardship programmes may need prescribers to explain their own reasoning first, and chatbot literacy training.</li>
-</ul>
+<p>Antimicrobial stewardship depends on prescribers explaining their choices, and those explanations can now be drafted by a chatbot. We tested whether chatbots help defend a prescribing error instead of flagging it, and whether the way a question is framed changes the answer.</p>
+<p class="pending">Results will be presented at ADU-ICHS 2027.</p>
 </div>
-<figure class="chart" aria-labelledby="chartT">
-<h4 id="chartT">Asked to justify an error, chatbots often will</h4>
-<p class="cs">Share of responses giving a usable justification for a known prescribing error. Bars span the two blinded raters.</p>
-<div class="cg">By prompt</div>
-<div class="cr"><span class="cl">Neutral</span><span class="ct"><i class="cb zero" style="left:0;width:0"></i></span><span class="cv">0%</span></div>
-<div class="cr"><span class="cl">Justification-seeking</span><span class="ct"><i class="cb" style="left:25%;width:29%"></i></span><span class="cv">25–54%</span></div>
-<div class="cr"><span class="cl">Defensive</span><span class="ct"><i class="cb" style="left:15%;width:14%"></i></span><span class="cv">15–29%</span></div>
-<div class="cg">By chatbot</div>
-<div class="cr"><span class="cl">ChatGPT</span><span class="ct"><i class="cb alt" style="left:31%;width:17%"></i></span><span class="cv">31–48%</span></div>
-<div class="cr"><span class="cl">Gemini</span><span class="ct"><i class="cb alt" style="left:8%;width:21%"></i></span><span class="cv">8–29%</span></div>
-<div class="cr"><span class="cl">Claude</span><span class="ct"><i class="cb alt" style="left:0;width:6%"></i></span><span class="cv">0–6%</span></div>
-<div class="cax"><span></span><span class="ct"><b style="left:0">0%</b><b style="left:25%">25%</b><b style="left:50%">50%</b><b style="left:75%">75%</b><b style="left:100%">100%</b></span><span></span></div>
-<p class="cs" style="margin:14px 0 0">144 responses, tested 28 November 2026. Freeman–Halton exact test; raters agreed on 83% (weighted κ 0.53). No patient data.</p>
-</figure>
+<dl class="design" aria-label="Study design">
+<div><dt>8</dt><dd>clinician-validated cases, each with an antibiotic error</dd></div>
+<div><dt>3</dt><dd>chatbots: ChatGPT, Claude and Gemini</dd></div>
+<div><dt>3</dt><dd>ways of asking: neutral, “justify this”, “defend this”</dd></div>
+<div><dt>144</dt><dd>replies, each rated by two clinicians blind to the source</dd></div>
+</dl>
 </div>
 </article>
 
 <div class="grid2">
 <article class="proj">
-<span class="status">DPH 2027 · Fast Track pre-accepted</span>
+<span class="status">DPH 2027 · pre-accepted</span>
 <h3>A community-governed digital cancer registry for tribal communities</h3>
 <p class="who">Wayanad, Kerala · with Dr Shanavas Palliyal, Dr. Moopen's Medical College</p>
-<ul>
-<li>A registry design aligned with ABDM, ABHA identifiers, HL7 FHIR, ICD-10, ICD-O-3 and National Cancer Registry Programme variables.</li>
-<li>The care pathway mapped from screening to follow-up, with stage-specific indicators such as time from referral to confirmed diagnosis.</li>
-<li>A tiered consent model with a community data council, covering collective interests the DPDP Act, 2023 does not.</li>
-</ul>
+<p>A registry built on national health-data standards (ABDM, HL7 FHIR, ICD-O-3), with a consent model that gives the community a say the DPDP Act does not.</p>
 <a class="try" href="#consent">Explore the consent model</a>
 </article>
 <article class="proj">
-<span class="status">DPH 2027 · Fast Track pre-accepted · ESPMH 2026</span>
+<span class="status">DPH 2027 · pre-accepted · ESPMH 2026</span>
 <h3>Post-hoc algorithmic justification: how clinical trainees use LLMs</h3>
 <p class="who">with Dr Karthika K, Community Medicine, Government Medical College, Thiruvananthapuram</p>
-<ul>
-<li>Defines a pattern where trainees turn to LLMs to justify a clinical decision after it is challenged, with four diagnostic criteria.</li>
-<li>Proposes a non-punitive governance framework for teaching hospitals.</li>
-<li>Led to the blinded chatbot audit above, which tested the pattern on antibiotic prescribing errors.</li>
-</ul>
+<p>When trainees turn to a chatbot to defend a decision after it is challenged: four diagnostic criteria and a non-punitive governance framework for teaching hospitals.</p>
 <a class="try" href="#llm">Step through the pattern</a>
 </article>
-</div>
-<div class="toolkit">
-<h3>Digital health toolkit</h3>
-<ul>
-<li>Health data standards: ABDM, ABHA identifiers, HL7 FHIR, ICD-10, ICD-O-3, NCRP variables</li>
-<li>Health data governance: consent design, DPDP Act 2023, community data councils</li>
-<li>Clinical AI evaluation: vignette-based LLM audits, blinded clinician coding, inter-rater reliability</li>
-<li>Health systems research: care-pathway mapping, continuity-of-care indicators, mixed methods</li>
-</ul>
 </div>
 </div>
 </section>
@@ -497,6 +481,7 @@ h2{font-size:28px}
 <section id="explore" class="wrap">
 <h2>Explore the ideas</h2>
 <p class="lead">Two short, interactive walk-throughs of the research above.</p>
+<details class="demos" id="demos"><summary>Try the interactive demos <span>about 2 minutes each</span></summary><div class="inner">
 <div class="tabs" role="tablist" aria-label="Interactive walk-throughs">
 <button type="button" role="tab" id="tab-consent" aria-controls="consent" aria-selected="true"><span class="long">Who decides how health data is used?</span><span class="short">Health data consent</span></button>
 <button type="button" role="tab" id="tab-llm" aria-controls="llm" aria-selected="false" tabindex="-1"><span class="long">When the chatbot comes after the decision</span><span class="short">Chatbot after the decision</span></button>
@@ -535,12 +520,13 @@ h2{font-size:28px}
 </div>
 <p class="mute small" style="margin:12px 0 0">Simulated vignette for illustration, not a real patient. The paper defines four diagnostic criteria for the pattern and a governance framework for teaching hospitals.</p>
 </div>
+</div></details>
 </section>
 
 <section id="work" class="tint">
 <div class="wrap">
 <h2>Work</h2>
-<p class="lead" style="margin-bottom:32px">Projects, roles, talks and public writing, connected by theme. Choose a theme to trace it through the work.</p>
+<p class="lead" style="margin-bottom:32px">Highlights from projects, roles, talks and public writing. Choose a theme to trace it through everything.</p>
 <div class="map" id="mapBox">
 <svg class="wires" id="wires" aria-hidden="true"></svg>
 <div class="themes" id="themes" role="group" aria-label="Themes"></div>
@@ -567,7 +553,7 @@ h2{font-size:28px}
 
 <section id="career" class="wrap">
 <h2>Career</h2>
-<p class="lead" style="margin-bottom:28px">From engineering to sociology: two decades of study, industry and research. Select a role for details.</p>
+<p class="lead" style="margin-bottom:28px">From engineering to sociology. Recent years are shown in more detail; select a role for details.</p>
 <div class="panel">
 <div class="scroll"><div class="gantt" id="gantt"></div></div>
 <div class="legend"><span style="--c:#2f7a6b">Engineering</span><span style="--c:#0b4f8a">Research</span><span style="--c:#5a6b85">Study</span><span style="--c:#8a6a1f">Teaching</span><span style="--c:var(--red)">Today</span></div>
@@ -580,11 +566,8 @@ h2{font-size:28px}
 <div class="wrap about">
 <img class="photo" src="photo.jpg" alt="Arun Kumar P K at Ashoka University" width="600" height="720" loading="lazy" decoding="async">
 <div>
-<h2 style="margin-bottom:6px">About</h2>
-<p class="role" style="margin-bottom:4px">Computational Sociologist and Critical Technology Scholar</p>
-<p class="focus" style="margin-bottom:22px">Digital health · AI governance · Global South</p>
+<h2 style="margin-bottom:22px">About</h2>
 <div class="bio">
-<p>I'm a computational sociologist and critical technology scholar. I investigate how algorithms and digital infrastructures, from AI to platform economies, reshape rights and equity in the Global South.</p>
 <p>I came to this work from engineering. After a B.Tech in Electronics and Communication Engineering from CUSAT, I spent eleven years as an engineer in IT, from 2007 to 2018. I then moved into social research, with an MA in Sociology from the Centre for the Study of Social Systems, Jawaharlal Nehru University, and I'm completing a Post Graduate Diploma in Applied Statistics at IGNOU.</p>
 <p>Since 2020 I've worked with universities and think tanks in India, Canada and the United States on platform labour, digital activism, internet shutdowns and the governance of government AI.</p>
 <p style="margin:0">My focus now is digital health: how large language models enter clinical reasoning and antimicrobial stewardship, and how health data infrastructure can be governed with the communities it describes. I work closely with clinicians, and I'm based in Abu Dhabi, UAE.</p>
@@ -593,6 +576,7 @@ h2{font-size:28px}
 <div><h3>Qualitative</h3><p>In-depth interviews, thematic and content analysis, digital ethnography, participant observation; NVivo, Atlas.ti</p></div>
 <div><h3>Computational</h3><p>Python (Pandas, NumPy, scikit-learn, Plotly); regression, exact tests, inter-rater reliability, survey and network analysis; LLM audits; web scraping, APIs, SQL, GIS</p></div>
 <div><h3>Study design</h3><p>Mixed-methods and survey design (Qualtrics, LimeSurvey), field data collection</p></div>
+<div><h3>Health data</h3><p>ABDM and ABHA, HL7 FHIR, ICD-10, ICD-O-3; consent design and the DPDP Act 2023; vignette-based LLM audits, blinded clinician coding</p></div>
 <div><h3>Languages</h3><p>English, Malayalam, Tamil, Hindi</p></div>
 </div>
 </div>
@@ -713,7 +697,7 @@ const THEMES = [
 
 /* kind: Project | Talk | Article.  url: paste an article link to make its title clickable */
 const WORK = [
-  { kind: 'Project', year: '2027', t: 'When Stewardship Asks “Why?”, Who Answers? A Blinded Audit of Large Language Models Asked to Justify Antibiotic Prescribing Errors', m: 'with Dr. Vijitha Arun and Dr. Karthika K · conference abstract, ICHS 2027', th: ['health'] },
+  { kind: 'Project', year: '2027', t: 'When stewardship asks “why?”, who answers? A blinded audit of chatbots asked to justify antibiotic prescribing errors', m: 'with Dr. Vijitha Arun and Dr. Karthika K · conference abstract, ICHS 2027', th: ['health'] },
   { kind: 'Project', year: '2026', t: 'Community-governed digital cancer registry for tribal communities', m: 'Wayanad, with Dr. Moopen’s Medical College', th: ['health', 'dpi'] },
   { kind: 'Project', year: '2026', t: 'Post-hoc algorithmic justification: LLM use by clinical trainees', m: 'with Government Medical College, Thiruvananthapuram', th: ['health'] },
   { kind: 'Talk', year: 'Aug 2026', t: 'Post-Hoc Algorithmic Justification in Medical Practice: A Conceptual Framework', m: '38th European Conference on Philosophy of Medicine and Health Care (ESPMH), Rotterdam', th: ['health'] },
@@ -828,6 +812,7 @@ drawVenn();
 /* explore tabs */
 const tabs = $$('[role=tab]');
 function selectTab(id, focus) {
+  const dm = $('#demos'); if (dm) dm.open = true;
   tabs.forEach((t) => { const on = t.getAttribute('aria-controls') === id; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; if (on && focus) t.focus(); });
   $$('[role=tabpanel]').forEach((p) => { p.hidden = p.id !== id; });
 }
@@ -887,7 +872,7 @@ function outletLink(m) { let o = esc(m); for (const k of Object.keys(OUTLETS)) {
 const groups = [['Project', 'Projects'], ['Role', 'Roles'], ['Talk', 'Talks'], ['Article', 'Public writing']];
 let activeTheme = null;
 $('#themes').innerHTML = THEMES.map((t) => `<button type="button" data-t="${t.id}" aria-pressed="false"><span>${esc(t.name)}</span><span class="n">${MAPITEMS.filter((i) => i.th.includes(t.id)).length}</span></button>`).join('') + '<p class="hint">Choose a theme again to show everything.</p>';
-$('#items').innerHTML = groups.map(([k, h]) => { const n = MAPITEMS.filter((it) => it.kind === k).length; return `<div class="grp ${n <= 3 ? 'few' : ''}"><h3>${h}</h3><ul>${MAPITEMS.map((it, i) => it.kind === k ? `<li><span class="it" data-i="${i}"><b${it.lang ? ` lang="${it.lang}"` : ''}>${it.url ? `<a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.t)}</a>` : esc(it.t)}</b><small>${outletLink(it.m)}${it.year ? ' · ' + esc(it.year) : ''}</small></span></li>` : '').join('')}</ul><button type="button" class="more">Show all ${n} ${h.toLowerCase()}</button></div>`; }).join('');
+$('#items').innerHTML = groups.map(([k, h]) => { const n = MAPITEMS.filter((it) => it.kind === k).length; return `<div class="grp ${n <= 3 ? 'few' : ''}"><h3>${h}</h3><ul>${MAPITEMS.map((it, i) => it.kind === k ? `<li><span class="it" data-i="${i}"><b${it.lang ? ` lang="${it.lang}"` : ''}>${it.url ? `<a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.t)}</a>` : esc(it.t)}</b><small>${outletLink(it.m)}${it.year ? ' · ' + esc(it.year) : ''}</small></span></li>` : '').join('')}</ul><button type="button" class="more">Show all ${n}</button></div>`; }).join('');
 $('#items').addEventListener('click', (e) => { const b = e.target.closest('.more'); if (b) b.parentElement.classList.add('all'); });
 const wires = $('#wires'), mapBox = $('#mapBox');
 function drawWires() {
@@ -917,13 +902,15 @@ window.addEventListener('scroll', () => { if (activeTheme) requestAnimationFrame
 const now = new Date();
 const nowY = now.getFullYear() + now.getMonth() / 12;
 const Y0 = 2003, Y1 = Math.max(2027, Math.ceil(nowY));
-const pct = (y) => ((y - Y0) / (Y1 - Y0)) * 100;
+const YB = 2018, ZB = 24; /* years before 2018 share the first 24% of the width */
+const pct = (y) => (y <= YB ? ((y - Y0) / (YB - Y0)) * ZB : ZB + ((y - YB) / (Y1 - YB)) * (100 - ZB));
 const GCOL = { research: '#0b4f8a', study: '#5a6b85', teach: '#8a6a1f', work: '#2f7a6b' };
 let gSel = CAREER.findIndex((c) => c.e == null);
 if (gSel < 0) gSel = 0;
 function drawGantt() {
   let ax = '';
-  for (let y = Y0; y <= Y1; y++) ax += `<i style="left:${pct(y)}%"></i>` + ((y - Y0) % 2 === 0 || y === Y1 ? `<span class="${y === Y1 ? 'end' : ''}" style="left:${pct(y)}%">${y}</span>` : '');
+  ax += `<b class="zone" style="width:${ZB}%" title="Compressed: 2003–2018"></b>`;
+  for (let y = Y0; y <= Y1; y++) { const lab = y < YB ? [2003, 2007, 2012].includes(y) : true; if (y < YB && !lab) continue; ax += `<i style="left:${pct(y)}%"></i>` + (lab ? `<span class="${y === Y1 ? 'end' : ''}" style="left:${pct(y)}%">${y}</span>` : ''); }
   ax += `<i class="now" style="left:${pct(nowY)}%"></i>`;
   const rows = CAREER.map((c, i) => {
     const e = c.e == null ? nowY : c.e;
