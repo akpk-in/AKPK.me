@@ -673,18 +673,22 @@ function importPick(){const i=document.createElement('input');i.type='file';i.ac
   const phd=(d.phd||[]).filter(p=>p.university&&!havePhd.has(norm(p.university)+'|'+norm(p.programme)));
   const people=(d.people||[]).filter(p=>p.name&&!havePeople.has(norm(p.name)));
   const calls=(d.calls||[]).filter(c=>c.name&&!haveCalls.has(norm(c.name)));
-  const skip=(d.phd||[]).length+(d.people||[]).length+(d.calls||[]).length-phd.length-people.length-calls.length;
-  IMP={phd,people,calls,all:d};ED={col:'_import'};$('#dtitle').textContent='Import from file';$('#ddel').hidden=true;$('#dcal').hidden=true;
-  $('#dbody').innerHTML=`<div class="f w"><p style="margin:0 0 8px">This will add:</p><ul style="margin:0 0 8px;padding-left:20px"><li><b>${phd.length}</b> PhD programmes</li><li><b>${people.length}</b> people (linked to their programmes)</li><li><b>${calls.length}</b> fellowships and scholarships (Calls)</li></ul>${skip?`<p class="hint" style="font-size:13px">${skip} item${skip===1?' is':'s are'} already in your desk and will be skipped.</p>`:''}<p class="hint" style="font-size:13px">Everything is added as Watching / Not contacted / Considering, so nothing shows as overdue. You can edit or delete any item afterwards.</p><div id="impmsg"></div></div>`;
+  const upd=[];
+  (d.phd||[]).forEach(p=>{if(!p.deadline)return;const ex=S.data.phd.find(x=>norm(x.university)+'|'+norm(x.programme)===norm(p.university)+'|'+norm(p.programme));if(ex&&!ex.deadline)upd.push(['phd',ex,p])});
+  (d.calls||[]).forEach(c=>{if(!c.deadline)return;const ex=S.data.calls.find(x=>norm(x.name)===norm(c.name));if(ex&&!ex.deadline)upd.push(['calls',ex,c])});
+  const skip=(d.phd||[]).length+(d.people||[]).length+(d.calls||[]).length-phd.length-people.length-calls.length-upd.length;
+  IMP={phd,people,calls,upd,all:d};ED={col:'_import'};$('#dtitle').textContent='Import from file';$('#ddel').hidden=true;$('#dcal').hidden=true;
+  $('#dbody').innerHTML=`<div class="f w"><p style="margin:0 0 8px">This will add:</p><ul style="margin:0 0 8px;padding-left:20px"><li><b>${phd.length}</b> PhD programmes</li><li><b>${people.length}</b> people (linked to their programmes)</li><li><b>${calls.length}</b> fellowships and scholarships (Calls)</li>${upd.length?`<li><b>${upd.length}</b> existing item${upd.length===1?'':'s'} get a deadline added</li>`:''}</ul>${skip?`<p class="hint" style="font-size:13px">${skip} item${skip===1?' is':'s are'} already in your desk and will be skipped.</p>`:''}<p class="hint" style="font-size:13px">Everything is added as Watching / Not contacted / Considering, so nothing shows as overdue. You can edit or delete any item afterwards.</p><div id="impmsg"></div></div>`;
   $('#dsave').textContent='Import';$('#dlg').showModal()};
  i.click()}
-async function runImport(){const {phd,people,calls,all}=IMP;const st=B.stamp(),base={createdBy:S.email,createdAt:st,updatedAt:st,updatedBy:S.email};
+async function runImport(){const {phd,people,calls,upd,all}=IMP;const st=B.stamp(),base={createdBy:S.email,createdAt:st,updatedAt:st,updatedBy:S.email};
  const clean=o=>{const x={...o};Object.keys(x).forEach(k=>{if(k.startsWith('_'))delete x[k]});return x};
  const keyToId={};S.data.phd.forEach(p=>{const src=(all.phd||[]).find(q=>norm(q.university)+'|'+norm(q.programme)===norm(p.university)+'|'+norm(p.programme));if(src)keyToId[src._key]=p.id});
- const total=phd.length+people.length+calls.length;let n=0;const msg=$('#impmsg');const tick=()=>{n++;if(msg)msg.textContent=`Adding… ${n} of ${total}`};
+ const total=phd.length+people.length+calls.length+upd.length;let n=0;const msg=$('#impmsg');const tick=()=>{n++;if(msg)msg.textContent=`Adding… ${n} of ${total}`};
  for(const p of phd){const id=await B.add('phd',{...clean(p),...base});if(id)keyToId[p._key]=id;tick()}
  for(const p of people){await B.add('people',{...clean(p),phdId:keyToId[p._phd]||'',...base});tick()}
  for(const c of calls){await B.add('calls',{...clean(c),...base});tick()}
+ for(const [col,ex,src] of upd){await B.update(col,ex.id,{deadline:src.deadline,status:src.status||ex.status||'',notes:[ex.notes,src.notes].filter(Boolean).join('\n\n'),updatedAt:B.stamp(),updatedBy:S.email});tick()}
  return n}
 
 /* ---------- starter, backup, ics ---------- */
