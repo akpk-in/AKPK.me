@@ -25,14 +25,17 @@ button{font:inherit;color:inherit}
 .btn.pri{background:var(--blue);border-color:var(--blue);color:var(--bg)}
 .btn.danger{color:var(--red);border-color:var(--red)}
 .btn.small{min-height:32px;padding:0 10px;font-size:13px}
-.icon{width:40px;height:40px;display:inline-grid;place-items:center;border:1px solid var(--line);border-radius:8px;background:var(--bg);cursor:pointer}
-.icon svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.btn:disabled{opacity:.5;cursor:default}
+.icon{width:40px;height:40px;display:inline-grid;place-items:center;border:1px solid var(--line);border-radius:8px;background:var(--bg);cursor:pointer;color:var(--ink);flex:none}
+.icon svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.icon.sm{width:32px;height:32px}.icon.sm svg{width:15px;height:15px}
 .pill{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:99px;background:var(--tint);color:var(--sub);white-space:nowrap}
 .pill.b{background:var(--bluesoft);color:var(--blue)}.pill.r{background:var(--redsoft);color:var(--red)}.pill.a{background:var(--ambersoft);color:var(--amber)}.pill.g{background:var(--greensoft);color:var(--green)}
+.tag{display:inline-block;font-size:12px;color:var(--blue);background:none;border:0;padding:0;cursor:pointer;margin-right:6px}
+.tag:hover{text-decoration:underline}
 .mute{color:var(--mute)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
-/* sign-in */
 .gate{min-height:100vh;display:grid;place-items:center;padding:24px}
 .gate .box{width:min(400px,100%);text-align:center}
 .gate h1{font-size:32px;margin-bottom:8px}
@@ -42,38 +45,39 @@ button{font:inherit;color:inherit}
 .gate .small{font-size:13px;color:var(--mute);margin-top:22px}
 .err{color:var(--red);font-size:14px;margin-top:14px}
 
-/* app shell */
 header.bar{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line)}
-.bar .in{max-width:1280px;margin:0 auto;padding:0 20px;height:60px;display:flex;align-items:center;gap:14px}
+.bar .in{max-width:1280px;margin:0 auto;padding:0 20px;height:60px;display:flex;align-items:center;gap:12px}
 .bar h1{font-size:19px;white-space:nowrap}
 .bar .sp{flex:1}
+.gsearch{min-height:40px;padding:0 12px;border:1px solid var(--line2);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px;width:min(280px,32vw)}
 .who{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute)}
 .who img{width:28px;height:28px;border-radius:50%}
 .demo{background:var(--ambersoft);color:var(--amber);font-size:13px;padding:6px 20px;text-align:center}
 nav.tabs{border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:60px;z-index:20}
 nav.tabs .in{max-width:1280px;margin:0 auto;padding:0 20px;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
-nav.tabs button{flex:none;border:0;background:none;padding:12px 12px 10px;border-bottom:3px solid transparent;cursor:pointer;font-weight:500;color:var(--sub);min-height:44px}
+nav.tabs button{flex:none;border:0;background:none;padding:12px 11px 10px;border-bottom:3px solid transparent;cursor:pointer;font-weight:500;color:var(--sub);min-height:44px}
 nav.tabs button[aria-current=page]{color:var(--ink);border-color:var(--blue)}
 nav.tabs .n{font-size:12px;color:var(--mute);margin-left:4px}
 main{max-width:1280px;margin:0 auto;padding:24px 20px 60px}
-.head{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-bottom:18px}
+.head{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;margin-bottom:18px}
 .head h2{font-size:24px;margin-right:auto}
-.search{min-height:40px;padding:0 12px;border:1px solid var(--line2);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px;width:min(260px,100%)}
+.search{min-height:40px;padding:0 12px;border:1px solid var(--line2);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px;width:min(240px,100%)}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin:-6px 0 16px}
-.chip{border:1px solid var(--line2);background:var(--bg);border-radius:99px;padding:4px 12px;font-size:13px;cursor:pointer;min-height:32px}
+.chip{border:1px solid var(--line2);background:var(--bg);color:var(--ink);border-radius:99px;padding:4px 12px;font-size:13px;cursor:pointer;min-height:32px}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .empty{border:1px dashed var(--line2);border-radius:10px;padding:28px;text-align:center;color:var(--mute)}
 .empty .btn{margin-top:12px}
+.lead{color:var(--sub);margin:-8px 0 18px;max-width:70ch}
 
-/* overview */
 .ov{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px}
 .dl{border-top:2px solid var(--ink)}
 .dl h3{font-family:'Public Sans',sans-serif;font-size:13px;color:var(--mute);font-weight:500;margin:14px 0 4px}
-.dli{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);cursor:pointer;background:none;border-left:0;border-right:0;border-top:0;width:100%;text-align:left}
-.dli:hover{background:var(--tint)}
+.dli{display:grid;grid-template-columns:62px minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}
 .dli .d{font-variant-numeric:tabular-nums;font-weight:600;font-size:14px}
 .dli .d small{display:block;font-weight:400;font-size:12px;color:var(--mute)}
-.dli .t{font-weight:500}.dli .t small{display:block;color:var(--mute);font-weight:400;font-size:13px}
+.dli .t{font-weight:500;text-align:left;background:none;border:0;padding:4px 0;cursor:pointer}
+.dli .t small{display:block;color:var(--mute);font-weight:400;font-size:13px}
+.dli .t:hover{color:var(--blue)}
 .late .d{color:var(--red)}
 .sumc{border-top:2px solid var(--ink);padding-top:12px;margin-bottom:24px}
 .sumc h3{font-size:17px;margin-bottom:10px}
@@ -82,7 +86,6 @@ main{max-width:1280px;margin:0 auto;padding:24px 20px 60px}
 .kv{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--sub);margin-top:8px}
 .kv b{color:var(--ink);font-variant-numeric:tabular-nums}
 
-/* board */
 .board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(230px,1fr);gap:12px;overflow-x:auto;padding-bottom:10px;scroll-snap-type:x proximity}
 .col{background:var(--tint);border-radius:10px;padding:10px;min-height:120px;scroll-snap-align:start}
 .col h3{font-family:'Public Sans',sans-serif;font-size:13px;font-weight:600;color:var(--sub);margin:2px 4px 10px;display:flex;justify-content:space-between}
@@ -90,20 +93,20 @@ main{max-width:1280px;margin:0 auto;padding:24px 20px 60px}
 .card:hover{border-color:var(--line2)}
 .card b{display:block;font-weight:600;font-size:14px;line-height:1.35}
 .card small{display:block;color:var(--mute);font-size:12.5px;margin-top:4px}
-.card .row{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.card .row{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;align-items:center}
+.bar2{height:5px;border-radius:3px;background:var(--tint);overflow:hidden;margin-top:6px}
+.bar2 i{display:block;height:100%;background:var(--green)}
 
-/* tables */
 table.list{width:100%;border-collapse:collapse}
 .list th{text-align:left;font-size:13px;font-weight:500;color:var(--mute);padding:8px 10px 8px 0;border-bottom:2px solid var(--ink)}
 .list td{padding:10px 10px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
-.list tr{cursor:pointer}.list tbody tr:hover{background:var(--tint)}
+.list tr[data-id]{cursor:pointer}.list tbody tr[data-id]:hover{background:var(--tint)}
 .list td small{display:block;color:var(--mute);font-size:13px}
 .num{font-variant-numeric:tabular-nums;white-space:nowrap}
 .prog{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mute);white-space:nowrap}
 .prog i{display:block;width:70px;height:6px;border-radius:3px;background:var(--tint);overflow:hidden}
 .prog i b{display:block;height:100%;background:var(--green)}
 
-/* projects */
 .pj{display:grid;grid-template-columns:280px minmax(0,1fr);gap:24px}
 .plist button{display:block;width:100%;text-align:left;border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:8px;background:var(--bg);cursor:pointer}
 .plist button[aria-current=true]{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
@@ -112,12 +115,33 @@ table.list{width:100%;border-collapse:collapse}
 .pd .meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0 12px}
 .members{display:flex;gap:6px;flex-wrap:wrap;font-size:13px}
 .members span{background:var(--tint);border-radius:99px;padding:2px 10px}
-.qa{display:flex;gap:8px;margin:16px 0 12px}
-.qa input{flex:1;min-height:40px;padding:0 12px;border:1px solid var(--line2);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px}
+.qa{display:flex;gap:8px;margin:16px 0 12px;flex-wrap:wrap}
+.qa input,.qa select,.qa textarea{flex:1 1 200px;min-height:40px;padding:0 12px;border:1px solid var(--line2);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px}
+.qa textarea{padding:10px 12px;min-height:44px;resize:vertical}
+.qa .narrow{flex:0 1 130px}
 .tboard{grid-auto-columns:minmax(200px,1fr)}
+.zot{margin-top:22px;border-top:1px solid var(--line);padding-top:14px}
+.zot h3{font-size:17px;margin-bottom:6px}
+.zi{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.zi div{flex:1}.zi small{display:block;color:var(--mute)}
 
-/* dialog */
-dialog{border:0;border-radius:12px;padding:0;width:min(620px,calc(100vw - 24px));max-height:calc(100vh - 24px);background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.rv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.sec{border-top:2px solid var(--ink);padding-top:4px;margin-bottom:26px}
+.sec>h3{font-size:18px;margin:10px 0 6px}
+.li{display:flex;gap:10px;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px;cursor:pointer;background:none;border-left:0;border-right:0;border-top:0;width:100%;text-align:left}
+.li:hover{background:var(--tint)}
+.li small{color:var(--mute);white-space:nowrap}
+.spark{display:grid;grid-template-columns:repeat(14,1fr);gap:3px;align-items:end;height:70px;margin:10px 0 4px}
+.spark i{display:block;background:var(--blue);border-radius:2px 2px 0 0;min-height:2px}
+.spark i.z{background:var(--line)}
+.sparkx{display:flex;justify-content:space-between;font-size:12px;color:var(--mute)}
+
+.idea{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:10px}
+.idea p{margin:0 0 8px;white-space:pre-wrap}
+.idea .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.idea .row small{color:var(--mute);margin-right:auto}
+
+dialog{border:0;border-radius:12px;padding:0;width:min(640px,calc(100vw - 24px));max-height:calc(100vh - 24px);background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.3)}
 dialog::backdrop{background:rgba(10,14,20,.45)}
 dialog form{display:flex;flex-direction:column;max-height:calc(100vh - 24px)}
 .dh{padding:16px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
@@ -129,23 +153,26 @@ dialog form{display:flex;flex-direction:column;max-height:calc(100vh - 24px)}
 .db input,.db select,.db textarea{font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line2);border-radius:8px;background:var(--bg);color:var(--ink);min-height:40px;width:100%}
 .db textarea{min-height:90px;resize:vertical}
 .db input:disabled,.db select:disabled,.db textarea:disabled{opacity:.55}
+.db .inl{display:flex;gap:8px}.db .inl input{flex:1}
 .cbs{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px}
-.cbs label{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--sub);min-height:30px}
-.cbs input{width:18px;height:18px;min-height:0}
+.cbs label,.one label{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--sub);min-height:30px}
+.cbs input,.one input{width:18px;height:18px;min-height:0;flex:none}
 .hint{font-size:12px;color:var(--mute)}
-.df{padding:12px 20px;border-top:1px solid var(--line);display:flex;gap:8px;align-items:center}
+.df{padding:12px 20px;border-top:1px solid var(--line);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .df .sp{flex:1}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-size:14px;z-index:50;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-size:14px;z-index:50;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw}
 .toast.on{opacity:1}
 
-@media(max-width:900px){.ov,.pj{grid-template-columns:1fr}}
+@media(max-width:900px){.ov,.pj,.rv{grid-template-columns:1fr}}
+@media(max-width:700px){.bar h1{font-size:17px}.who span{display:none}.gsearch{width:auto;flex:1}.bar .sp{display:none}}
 @media(max-width:640px){
  .bar .in,nav.tabs .in,main{padding-left:14px;padding-right:14px}
- .who span{display:none}
+ .bar h1{display:none}
  .db{grid-template-columns:1fr}.db .f.w{grid-column:1}.cbs{grid-template-columns:1fr}
  .list thead{display:none}.list tr{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:10px 0;border-bottom:1px solid var(--line)}
  .list td{border:0;padding:0}.list td.hm{display:none}
  .board{grid-auto-columns:minmax(78vw,1fr)}
+ .dli{grid-template-columns:54px minmax(0,1fr) auto}.dli .pill{display:none}
 }
 </style>
 </head>
@@ -164,6 +191,7 @@ dialog form{display:flex;flex-direction:column;max-height:calc(100vh - 24px)}
  <div class="demo" id="demobar" hidden>Demo mode: sample data, saved only in this browser. Nothing here is real.</div>
  <header class="bar"><div class="in">
   <h1>Arun’s Research Desk</h1><span class="sp"></span>
+  <input class="gsearch" id="gs" type="search" placeholder="Search everything, or #tag" aria-label="Search everything">
   <div class="who" id="who"></div>
   <button class="icon" id="theme" type="button" aria-label="Switch light or dark mode"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
   <button class="btn small" id="signout" type="button">Sign out</button>
@@ -172,7 +200,7 @@ dialog form{display:flex;flex-direction:column;max-height:calc(100vh - 24px)}
  <main id="main"></main>
 </div>
 
-<dialog id="dlg"><form method="dialog" id="dform"><div class="dh"><h2 id="dtitle"></h2><button class="icon" type="button" id="dclose" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="db" id="dbody"></div><div class="df"><button class="btn danger" type="button" id="ddel" hidden>Delete</button><span class="sp"></span><button class="btn" type="button" id="dcancel">Cancel</button><button class="btn pri" type="submit" id="dsave">Save</button></div></form></dialog>
+<dialog id="dlg"><form method="dialog" id="dform"><div class="dh"><h2 id="dtitle"></h2><button class="icon" type="button" id="dclose" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="db" id="dbody"></div><div class="df"><button class="btn danger" type="button" id="ddel" hidden>Delete</button><a class="btn small" id="dcal" target="_blank" rel="noopener" hidden>Add to Google Calendar</a><span class="sp"></span><button class="btn" type="button" id="dcancel">Cancel</button><button class="btn pri" type="submit" id="dsave">Save</button></div></form></dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script type="module">
@@ -180,15 +208,20 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const DEMO=new URLSearchParams(location.search).has('demo');
 const SDK='https://www.gstatic.com/firebasejs/10.12.2/';
+const CAL='<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13v4M10 15h4"/></svg>';
 
 /* ---------- schema ---------- */
 const PAPER_STAGES=['Idea','Drafting','Submitted','Under review','Revision','Accepted','Published','Rejected','Shelved'];
 const BOARD_COLS=['Idea','Drafting','Submitted','Under review','Revision','Accepted','Published','Closed'];
 const PHD_STATUS=['Watching','Preparing','Applied','Interview','Offer','Accepted','Rejected','Declined'];
 const CALL_STATUS=['Considering','Preparing','Submitted','Accepted','Rejected','Missed'];
+const READ_STATUS=['To read','Reading','Read'];
+const PEOPLE_STATUS=['Not contacted','Contacted','Replied','Meeting set','Positive','Declined','No reply'];
+const PEOPLE_KIND=['Potential supervisor','Collaborator','Editor','Mentor','Referee','Other'];
 const CHECK=['Supervisor contacted','Research proposal','Statement of purpose','CV','Writing sample','Transcripts','References','English test','Fee paid'];
+const TAGS={k:'tags',l:'Tags (comma-separated)',t:'tags',w:1};
 const SCHEMA={
- papers:{one:'paper',fields:[
+ papers:{one:'paper',title:'title',fields:[
   {k:'title',l:'Title',t:'text',req:1,w:1},
   {k:'type',l:'Type',t:'select',o:['Journal article','Conference abstract','Conference paper','Book chapter','White paper or report','Policy brief','Op-ed or essay']},
   {k:'status',l:'Stage',t:'select',o:PAPER_STAGES,c:1},
@@ -198,17 +231,45 @@ const SCHEMA={
   {k:'submitted',l:'Submitted on',t:'date'},
   {k:'nextAction',l:'Next action',t:'text',c:1},
   {k:'due',l:'Next action due',t:'date',c:1},
+  {k:'wordTarget',l:'Word target',t:'number'},
   {k:'link',l:'Link (draft, portal, DOI)',t:'url',w:1,c:1},
+  {k:'public',l:'Show on akpk.me (in Publications, once Accepted or Published)',t:'check',w:1,owner:1},
+  {k:'authors',l:'Authors as they should appear publicly',t:'text',w:1,owner:1,hint:'e.g. Arun Kumar P K, Vijitha Arun, Karthika K'},
+  {k:'year',l:'Year',t:'text',owner:1},
   {k:'members',l:'Share with (Google emails)',t:'emails',w:1,owner:1},
-  {k:'notes',l:'Notes',t:'textarea',w:1,c:1}]},
- projects:{one:'project',fields:[
+  TAGS,{k:'notes',l:'Notes',t:'textarea',w:1,c:1}]},
+ projects:{one:'project',title:'title',fields:[
   {k:'title',l:'Project name',t:'text',req:1,w:1},
   {k:'status',l:'Status',t:'select',o:['Active','Paused','Completed']},
   {k:'end',l:'Target end date',t:'date'},
   {k:'summary',l:'Summary',t:'textarea',w:1},
   {k:'link',l:'Link (folder, page)',t:'url',w:1},
-  {k:'members',l:'Collaborators (Google emails)',t:'emails',w:1,owner:1}]},
- phd:{one:'PhD programme',fields:[
+  {k:'zotero',l:'Zotero collection',t:'zotero',w:1,owner:1},
+  {k:'members',l:'Collaborators (Google emails)',t:'emails',w:1,owner:1},TAGS]},
+ reading:{one:'reading item',title:'title',fields:[
+  {k:'doi',l:'DOI or link',t:'doi',w:1},
+  {k:'title',l:'Title',t:'text',req:1,w:1},
+  {k:'authors',l:'Authors',t:'text',w:1},
+  {k:'year',l:'Year',t:'text'},
+  {k:'venue',l:'Journal or publisher',t:'text'},
+  {k:'status',l:'Status',t:'select',o:READ_STATUS},
+  {k:'link',l:'Link',t:'url'},
+  {k:'projectId',l:'For project',t:'project'},
+  {k:'paperId',l:'For paper',t:'paper'},
+  TAGS,{k:'notes',l:'Notes',t:'textarea',w:1}]},
+ people:{one:'person',title:'name',fields:[
+  {k:'name',l:'Name',t:'text',req:1},
+  {k:'kind',l:'Role',t:'select',o:PEOPLE_KIND},
+  {k:'institution',l:'Institution',t:'text'},
+  {k:'email',l:'Email',t:'text'},
+  {k:'link',l:'Profile link',t:'url',w:1},
+  {k:'phdId',l:'Linked PhD programme',t:'phd'},
+  {k:'status',l:'Status',t:'select',o:PEOPLE_STATUS},
+  {k:'lastContact',l:'Last contacted',t:'date'},
+  {k:'followUp',l:'Follow up on',t:'date'},
+  {k:'fit',l:'Why they fit',t:'textarea',w:1},
+  TAGS,{k:'notes',l:'Notes (what you sent, what they said)',t:'textarea',w:1}]},
+ phd:{one:'PhD programme',title:'university',fields:[
   {k:'university',l:'University',t:'text',req:1},
   {k:'country',l:'Country',t:'text'},
   {k:'programme',l:'Programme or department',t:'text',w:1},
@@ -220,8 +281,8 @@ const SCHEMA={
   {k:'fee',l:'Application fee',t:'text'},
   {k:'link',l:'Link',t:'url',w:1},
   {k:'checklist',l:'Checklist',t:'checks',o:CHECK,w:1},
-  {k:'notes',l:'Notes',t:'textarea',w:1}]},
- calls:{one:'call',fields:[
+  TAGS,{k:'notes',l:'Notes',t:'textarea',w:1}]},
+ calls:{one:'call',title:'name',fields:[
   {k:'name',l:'Name',t:'text',req:1,w:1},
   {k:'kind',l:'Kind',t:'select',o:['Conference','Call for papers','Fellowship','Grant','Workshop','Summer school']},
   {k:'organiser',l:'Organiser',t:'text'},
@@ -230,35 +291,48 @@ const SCHEMA={
   {k:'location',l:'Location',t:'text'},
   {k:'status',l:'Status',t:'select',o:CALL_STATUS},
   {k:'link',l:'Link',t:'url',w:1},
-  {k:'notes',l:'Notes',t:'textarea',w:1}]},
- tasks:{one:'task',fields:[
+  TAGS,{k:'notes',l:'Notes',t:'textarea',w:1}]},
+ ideas:{one:'idea',title:'text',fields:[{k:'text',l:'Idea',t:'textarea',req:1,w:1},TAGS]},
+ writing:{one:'writing entry',title:'note',fields:[
+  {k:'paperId',l:'Paper',t:'paper',req:1,w:1},{k:'date',l:'Date',t:'date'},{k:'words',l:'Words written',t:'number'},{k:'note',l:'Note',t:'text',w:1}]},
+ tasks:{one:'task',title:'title',fields:[
   {k:'title',l:'Task',t:'text',req:1,w:1},
   {k:'status',l:'Status',t:'select',o:['To do','Doing','Done']},
   {k:'assignee',l:'Assigned to',t:'assignee'},
   {k:'due',l:'Due',t:'date'},
   {k:'notes',l:'Notes',t:'textarea',w:1}]}};
+const OWNER_COLS=['papers','projects','phd','calls','reading','people','ideas','writing'];
+const DATEKEY={papers:'due',phd:'deadline',calls:'deadline',people:'followUp',tasks:'due'};
 
 /* ---------- dates ---------- */
-const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const today=()=>ymd(new Date());
+const addDays=(s,n)=>{const [y,m,d]=s.split('-').map(Number);return ymd(new Date(y,m-1,d+n))};
 const days=s=>{if(!s)return null;const [y,m,d]=s.split('-').map(Number);const a=new Date(y,m-1,d),b=new Date();b.setHours(0,0,0,0);return Math.round((a-b)/864e5)};
 const fmt=s=>{if(!s)return '';const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})};
 const left=s=>{const n=days(s);if(n===null)return '';if(n<0)return `${-n} day${n===-1?'':'s'} late`;if(n===0)return 'today';return `in ${n} day${n===1?'':'s'}`};
 const tone=s=>{const n=days(s);if(n===null)return '';return n<0?'r':n<=14?'a':'b'};
+const ms=x=>typeof x==='number'?x:x&&typeof x.toMillis==='function'?x.toMillis():x&&x.seconds?x.seconds*1000:0;
+const ago=x=>{const t=ms(x);if(!t)return '';const d=Math.floor((Date.now()-t)/864e5);return d<=0?'today':d===1?'yesterday':`${d} days ago`};
 
 /* ---------- state ---------- */
-const S={user:null,owner:false,email:'',data:{papers:[],projects:[],phd:[],calls:[]},tasks:{},view:'overview',proj:null,q:'',f:{}};
-let B=null; // backend
+const S={user:null,owner:false,email:'',data:Object.fromEntries(OWNER_COLS.map(c=>[c,[]])),tasks:{},view:'overview',proj:null,q:'',gq:'',f:{},zot:null,zc:null,zitems:{}};
+let B=null;
 
 /* ---------- demo backend ---------- */
 function demoBackend(){
- const K='desk-demo';let db;
+ const K='desk-demo-2';let db;
  try{db=JSON.parse(localStorage.getItem(K)||'null')}catch(e){}
- if(!db){const t=today(),add=n=>{const [y,m,d]=t.split('-').map(Number);const x=new Date(y,m-1,d+n);return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`};
-  db={papers:{a1:{title:'Sample: chatbot justification audit, full paper',type:'Journal article',status:'Drafting',venue:'Sample journal',nextAction:'Finish methods section',due:add(9),projectId:'p1',members:[]},a2:{title:'Sample: policy brief on fund-flow timing',type:'Policy brief',status:'Idea',members:[]}},
-   projects:{p1:{title:'Sample project',status:'Active',summary:'A sample project to try the desk.',members:['colleague@example.com']}},
-   phd:{h1:{university:'Sample University',country:'United Kingdom',programme:'PhD, Science and Technology Studies',deadline:add(40),funding:'Fully funded',status:'Preparing',checklist:{'CV':true,'Statement of purpose':true}}},
-   calls:{c1:{name:'Sample conference on digital public infrastructure',kind:'Conference',deadline:add(-3),status:'Considering'}},
-   tasks:{p1:{t1:{title:'Sample task: draft literature review',status:'Doing',assignee:'demo@akpk.me',due:add(5)}}}}}
+ if(!db){const t=today(),a=n=>addDays(t,n),now=Date.now();
+  db={papers:{a1:{title:'Sample: chatbot justification audit, full paper',type:'Journal article',status:'Drafting',venue:'Sample journal',nextAction:'Finish methods section',due:a(9),projectId:'p1',wordTarget:'8000',tags:['health','llm'],members:[],updatedAt:now},a2:{title:'Sample: policy brief on fund-flow timing',type:'Policy brief',status:'Idea',tags:['pfms'],members:[],updatedAt:now}},
+   projects:{p1:{title:'Sample project',status:'Active',summary:'A sample project to try the desk.',members:['colleague@example.com'],tags:['health'],updatedAt:now}},
+   phd:{h1:{university:'Sample University',country:'United Kingdom',programme:'PhD, Science and Technology Studies',deadline:a(40),funding:'Fully funded',status:'Preparing',checklist:{'CV':true,'Statement of purpose':true},tags:['sts'],updatedAt:now}},
+   calls:{c1:{name:'Sample conference on digital public infrastructure',kind:'Conference',deadline:a(-3),status:'Considering',tags:['pfms'],updatedAt:now}},
+   reading:{r1:{title:'Sample article on algorithmic governance',authors:'A. Author, B. Author',year:'2024',venue:'Sample Journal',status:'Reading',projectId:'p1',tags:['llm'],updatedAt:now}},
+   people:{u1:{name:'Sample Professor',kind:'Potential supervisor',institution:'Sample University',phdId:'h1',status:'Contacted',lastContact:a(-12),followUp:a(2),fit:'Works on STS and digital health.',tags:['sts'],updatedAt:now}},
+   ideas:{i1:{text:'Sample idea: compare fund-flow timing rules across three states',tags:['pfms'],createdAt:now,updatedAt:now}},
+   writing:{w1:{paperId:'a1',date:a(-2),words:'650',updatedAt:now},w2:{paperId:'a1',date:a(-1),words:'420',updatedAt:now}},
+   tasks:{p1:{t1:{title:'Sample task: draft literature review',status:'Doing',assignee:'demo@akpk.me',due:a(5),updatedAt:now}}},meta:{}}}
  const subs=[],save=()=>{try{localStorage.setItem(K,JSON.stringify(db))}catch(e){}subs.forEach(f=>f())};
  const arr=o=>Object.entries(o||{}).map(([id,v])=>({id,...v}));
  const nid=()=>Math.random().toString(36).slice(2,10);
@@ -267,9 +341,12 @@ function demoBackend(){
   signIn(){},signOut(){location.href='./'},
   watch(col,cb){const f=()=>cb(arr(db[col]));subs.push(f);f();return()=>{}},
   watchTasks(pid,cb){const f=()=>cb(arr((db.tasks||{})[pid]));subs.push(f);f();return()=>{}},
-  async add(col,v){(db[col]=db[col]||{})[nid()]=v;save()},
+  async add(col,v){const id=nid();(db[col]=db[col]||{})[id]=v;save();return id},
   async update(col,id,v){db[col][id]={...db[col][id],...v};save()},
-  async remove(col,id){delete db[col][id];if(col==='projects')delete db.tasks[id];save()},
+  async remove(col,id){if(db[col])delete db[col][id];if(col==='projects'&&db.tasks)delete db.tasks[id];save()},
+  async setDoc(col,id,v){(db[col]=db[col]||{})[id]=v;save()},
+  async getMeta(k){return (db.meta||{})[k]||null},
+  async setMeta(k,v){(db.meta=db.meta||{})[k]=v;save()},
   async addTask(pid,v){((db.tasks=db.tasks||{})[pid]=db.tasks[pid]||{})[nid()]=v;save()},
   async updateTask(pid,id,v){db.tasks[pid][id]={...db.tasks[pid][id],...v};save()},
   async removeTask(pid,id){delete db.tasks[pid][id];save()},
@@ -285,7 +362,7 @@ async function fireBackend(){
  const app=initializeApp(cfg),auth=A.getAuth(app),db=F.getFirestore(app);
  const prov=new A.GoogleAuthProvider();prov.setCustomParameters({prompt:'select_account'});
  const list=s=>s.docs.map(d=>({id:d.id,...d.data()}));
- const fail=e=>{console.error(e);toast(e.code==='permission-denied'?'You do not have permission for that.':'Could not save. Check your connection.')};
+ const fail=e=>{console.error(e);toast(e.code==='permission-denied'?'Not allowed. If this is new, re-publish the latest security rules.':'Could not save. Check your connection.')};
  return{
   async start(onUser){A.getRedirectResult(auth).catch(e=>gateErr(e));
    A.onAuthStateChanged(auth,async u=>{if(!u){onUser(null);return}
@@ -297,184 +374,332 @@ async function fireBackend(){
   watch(col,cb){const ref=S.owner?F.collection(db,col):F.query(F.collection(db,col),F.where('members','array-contains',S.email));
    return F.onSnapshot(ref,s=>cb(list(s)),e=>{console.warn(col,e.code);cb([])})},
   watchTasks(pid,cb){return F.onSnapshot(F.collection(db,'projects',pid,'tasks'),s=>cb(list(s)),e=>{console.warn('tasks',e.code);cb([])})},
-  add:(col,v)=>F.addDoc(F.collection(db,col),v).catch(fail),
+  add:(col,v)=>F.addDoc(F.collection(db,col),v).then(r=>r.id).catch(fail),
   update:(col,id,v)=>F.updateDoc(F.doc(db,col,id),v).catch(fail),
   remove:(col,id)=>F.deleteDoc(F.doc(db,col,id)).catch(fail),
+  setDoc:(col,id,v)=>F.setDoc(F.doc(db,col,id),v).catch(fail),
+  async getMeta(k){try{const s=await F.getDoc(F.doc(db,'meta',k));return s.exists()?s.data():null}catch(e){return null}},
+  setMeta:(k,v)=>F.setDoc(F.doc(db,'meta',k),v).catch(fail),
   addTask:(pid,v)=>F.addDoc(F.collection(db,'projects',pid,'tasks'),v).catch(fail),
   updateTask:(pid,id,v)=>F.updateDoc(F.doc(db,'projects',pid,'tasks',id),v).catch(fail),
   removeTask:(pid,id)=>F.deleteDoc(F.doc(db,'projects',pid,'tasks',id)).catch(fail),
   stamp:()=>F.serverTimestamp()};
 }
 
-/* ---------- ui helpers ---------- */
-let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)}
-function gateErr(e){const el=$('#gerr');el.hidden=false;el.textContent=e&&e.message==='setup'?'The desk is not connected to Firebase yet. Finish the setup steps, then reload.':'Sign-in did not complete'+(e&&e.code?' ('+e.code+')':'')+'. Please try again, or send this message to Arun.';}
-const projName=id=>(S.data.projects.find(p=>p.id===id)||{}).title||'';
-const match=(o,keys)=>!S.q||keys.some(k=>String(o[k]||'').toLowerCase().includes(S.q.toLowerCase()));
-const stagePill=s=>{const g={Accepted:'g',Published:'g',Offer:'g','Under review':'b',Submitted:'b',Applied:'b',Interview:'b',Revision:'a',Preparing:'a',Doing:'a',Rejected:'r',Missed:'r',Declined:'r'};return s?`<span class="pill ${g[s]||''}">${esc(s)}</span>`:''};
+/* ---------- helpers ---------- */
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2800)}
+function gateErr(e){const el=$('#gerr');el.hidden=false;el.textContent=e&&e.message==='setup'?'The desk is not connected to Firebase yet. Finish the setup steps, then reload.':'Sign-in did not complete'+(e&&e.code?' ('+e.code+')':'')+'. Please try again, or send this message to Arun.'}
+const byId=(col,id)=>S.data[col].find(x=>x.id===id);
+const projName=id=>(byId('projects',id)||{}).title||'';
+const paperName=id=>(byId('papers',id)||{}).title||'';
+const tagsOf=o=>Array.isArray(o.tags)?o.tags:[];
+const tagHtml=o=>tagsOf(o).map(t=>`<span class="tag" role="button" tabindex="0" data-tag="${esc(t)}">#${esc(t)}</span>`).join('');
+const parseTags=s=>[...new Set(String(s||'').split(',').map(x=>x.trim().replace(/^#/,'').toLowerCase()).filter(Boolean))].slice(0,15);
+const match=(o,keys)=>{if(!S.q)return true;const q=S.q.toLowerCase();return keys.some(k=>String(o[k]||'').toLowerCase().includes(q))||tagsOf(o).some(t=>t.includes(q.replace(/^#/,'')))};
+const stagePill=s=>{const g={Accepted:'g',Published:'g',Offer:'g',Positive:'g',Read:'g',Replied:'g','Under review':'b',Submitted:'b',Applied:'b',Interview:'b',Contacted:'b','Meeting set':'b',Reading:'b',Revision:'a',Preparing:'a',Doing:'a',Rejected:'r',Missed:'r',Declined:'r','No reply':'r'};return s?`<span class="pill ${g[s]||''}">${esc(s)}</span>`:''};
 const parseEmails=s=>[...new Set(String(s||'').split(/[\s,;]+/).map(x=>x.trim().toLowerCase()).filter(x=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x)))].slice(0,20);
+const wordsFor=pid=>S.data.writing.filter(w=>w.paperId===pid).reduce((a,w)=>a+(parseInt(w.words,10)||0),0);
+function gcal(title,date,details){if(!date)return '';const s=date.replace(/-/g,''),e=addDays(date,1).replace(/-/g,'');
+ return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(title)+'&dates='+s+'/'+e+'&details='+encodeURIComponent((details?details+'\n\n':'')+'From Arun’s Research Desk: https://akpk.me/desk/')}
+function bindTags(root){root.querySelectorAll('[data-tag]').forEach(b=>{const go=e=>{e.stopPropagation();setGlobal('#'+b.dataset.tag)};b.onclick=go;b.onkeydown=e=>{if(e.key==='Enter')go(e)}})}
+
+/* ---------- DOI / Crossref ---------- */
+function findDoi(s){const m=String(s||'').match(/10\.\d{4,9}\/[^\s"<>]+/i);return m?m[0].replace(/[.,;)\]]+$/,''):''}
+async function crossref(doi){const r=await fetch('https://api.crossref.org/works/'+encodeURIComponent(doi));if(!r.ok)throw new Error('notfound');const m=(await r.json()).message;
+ const au=(m.author||[]).map(a=>[a.given,a.family].filter(Boolean).join(' ')||a.name).filter(Boolean);
+ const yr=(((m.issued||m.published||{})['date-parts']||[[]])[0]||[])[0];
+ return{title:(m.title||[''])[0]||'',authors:au.length>6?au.slice(0,6).join(', ')+' et al.':au.join(', '),year:yr?String(yr):'',venue:(m['container-title']||[''])[0]||m.publisher||'',link:m.URL||('https://doi.org/'+doi),doi}}
+
+/* ---------- Zotero ---------- */
+async function zotLoad(){if(!S.owner)return;S.zot=await B.getMeta('zotero')}
+async function zfetch(path){const z=S.zot;if(!z||!z.userId||!z.key)throw new Error('nokey');
+ const r=await fetch(`https://api.zotero.org/users/${encodeURIComponent(z.userId)}/${path}`,{headers:{'Zotero-API-Key':z.key,'Zotero-API-Version':'3'}});if(!r.ok)throw new Error('zotero '+r.status);return r.json()}
+async function zCollections(){if(S.zc)return S.zc;const c=await zfetch('collections?limit=100&sort=title');S.zc=c.map(x=>({key:x.key,name:x.data.name}));return S.zc}
+async function zItems(key){if(S.zitems[key])return S.zitems[key];const it=await zfetch(`collections/${encodeURIComponent(key)}/items/top?limit=50&sort=dateAdded&direction=desc`);
+ S.zitems[key]=it.filter(x=>x.data&&!['attachment','note'].includes(x.data.itemType)).map(x=>{const d=x.data;const au=(d.creators||[]).map(c=>c.lastName||c.name).filter(Boolean);const y=(d.date||'').match(/\d{4}/);
+  return{title:d.title||'(untitled)',authors:au.length>3?au.slice(0,3).join(', ')+' et al.':au.join(', '),year:y?y[0]:'',venue:d.publicationTitle||d.publisher||'',doi:d.DOI||'',link:d.url||(d.DOI?'https://doi.org/'+d.DOI:'')}});return S.zitems[key]}
+function zotSettings(){const z=S.zot||{};ED={col:'_zot'};$('#dtitle').textContent='Connect Zotero';$('#ddel').hidden=true;$('#dcal').hidden=true;
+ $('#dbody').innerHTML=`<div class="f w"><p style="font-size:14px;margin:0;color:var(--sub)">At zotero.org → Settings → Security → Applications: copy <b>Your user ID</b>, then click <b>Create new private key</b> with “Allow library access” ticked (read only is enough). Paste both here. The key is stored in your desk, and only your account can read it.</p></div>
+ <div class="f"><label for="z_uid">Your user ID</label><input id="z_uid" value="${esc(z.userId)}" inputmode="numeric"></div><div class="f"><label for="z_key">Private key</label><input id="z_key" value="${esc(z.key)}" autocomplete="off"></div><div class="f w" id="z_msg"></div>`;
+ $('#dlg').showModal()}
 
 /* ---------- tabs ---------- */
-const TABS=()=>S.owner?[['overview','Overview'],['papers','Papers'],['projects','Projects'],['phd','PhD'],['calls','Calls']]:[['overview','Overview'],['projects','Projects'],['papers','Papers']];
-function tabs(){const n={papers:S.data.papers.length,projects:S.data.projects.length,phd:S.data.phd.length,calls:S.data.calls.length};
- $('#tabs').innerHTML=TABS().map(([k,l])=>`<button type="button" data-v="${k}" aria-current="${S.view===k?'page':'false'}">${l}${n[k]?`<span class="n">${n[k]}</span>`:''}</button>`).join('')}
-$('#tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.view=b.dataset.v;S.q='';S.f={};try{sessionStorage.setItem('desk-view',S.view)}catch(x){}render()};
+const TABS=()=>S.owner?[['overview','Overview'],['review','Weekly review'],['papers','Papers'],['projects','Projects'],['reading','Reading'],['people','People'],['phd','PhD'],['calls','Calls'],['ideas','Ideas']]:[['overview','Overview'],['projects','Projects'],['papers','Papers']];
+function tabs(){const n={papers:S.data.papers.length,projects:S.data.projects.length,phd:S.data.phd.length,calls:S.data.calls.length,reading:S.data.reading.filter(r=>r.status!=='Read').length,people:S.data.people.length,ideas:S.data.ideas.length};
+ $('#tabs').innerHTML=TABS().map(([k,l])=>`<button type="button" data-v="${k}" aria-current="${S.view===k&&!S.gq.trim()?'page':'false'}">${l}${n[k]?`<span class="n">${n[k]}</span>`:''}</button>`).join('')}
+$('#tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.view=b.dataset.v;S.q='';S.f={};setGlobal('',true);try{sessionStorage.setItem('desk-view',S.view)}catch(x){}render()};
 
 /* ---------- deadlines ---------- */
 function deadlines(){const out=[];
  S.data.papers.forEach(p=>{if(p.due&&!['Published','Rejected','Shelved'].includes(p.status))out.push({d:p.due,t:p.nextAction||'Next action',s:p.title,k:'Paper',open:()=>edit('papers',p)})});
  if(S.owner){S.data.phd.forEach(p=>{if(p.deadline&&['Watching','Preparing'].includes(p.status||'Watching'))out.push({d:p.deadline,t:`Apply: ${p.university}`,s:p.programme||'',k:'PhD',open:()=>edit('phd',p)})});
-  S.data.calls.forEach(c=>{if(c.deadline&&['Considering','Preparing'].includes(c.status||'Considering'))out.push({d:c.deadline,t:c.name,s:c.kind||'',k:'Call',open:()=>edit('calls',c)})})}
+  S.data.calls.forEach(c=>{if(c.deadline&&['Considering','Preparing'].includes(c.status||'Considering'))out.push({d:c.deadline,t:c.name,s:c.kind||'',k:'Call',open:()=>edit('calls',c)})});
+  S.data.people.forEach(p=>{if(p.followUp&&!['Declined','Positive'].includes(p.status))out.push({d:p.followUp,t:`Follow up: ${p.name}`,s:p.institution||p.kind||'',k:'Person',open:()=>edit('people',p)})})}
  Object.entries(S.tasks).forEach(([pid,ts])=>ts.forEach(t=>{if(t.due&&t.status!=='Done'&&(S.owner||t.assignee===S.email))out.push({d:t.due,t:t.title,s:projName(pid),k:'Task',open:()=>edit('tasks',t,pid)})}));
  return out.sort((a,b)=>a.d.localeCompare(b.d))}
-
 let OPEN=[];
+const dlRow=x=>{OPEN.push(x.open);return `<div class="dli${days(x.d)<0?' late':''}"><span class="d">${esc(fmt(x.d).replace(/ \d{4}$/,''))}<small>${esc(left(x.d))}</small></span><button type="button" class="t" data-o="${OPEN.length-1}">${esc(x.t)}<small>${esc(x.s)}</small></button><span class="pill">${x.k}</span><a class="icon sm" href="${esc(gcal(x.t,x.d,x.s))}" target="_blank" rel="noopener" aria-label="Add to Google Calendar" title="Add to Google Calendar">${CAL}</a></div>`};
+function bindOpen(){$('#main').querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>OPEN[+b.dataset.o]())}
+
 function overview(){const dl=deadlines(),late=dl.filter(x=>days(x.d)<0),soon=dl.filter(x=>days(x.d)>=0&&days(x.d)<=60),later=dl.filter(x=>days(x.d)>60);OPEN=[];
- const row=x=>{OPEN.push(x.open);return `<button type="button" class="dli${days(x.d)<0?' late':''}" data-o="${OPEN.length-1}"><span class="d">${esc(fmt(x.d).replace(/ \d{4}$/,''))}<small>${esc(left(x.d))}</small></span><span class="t">${esc(x.t)}<small>${esc(x.s)}</small></span><span class="pill">${x.k}</span></button>`};
- const all=S.data.papers.length+S.data.projects.length+S.data.phd.length+S.data.calls.length;
- let h=`<div class="head"><h2>${S.owner?'Overview':'Shared with you'}</h2></div>`;
+ const all=OWNER_COLS.reduce((a,c)=>a+S.data[c].length,0);
+ let h=`<div class="head"><h2>${S.owner?'Overview':'Shared with you'}</h2>${dl.length?'<button class="btn small" type="button" id="ics">Download all deadlines (.ics)</button>':''}</div>`;
  if(!all&&S.owner){h+=`<div class="empty">Your desk is empty.<br><button class="btn pri" type="button" id="starter">Add my current projects as a start</button><br><span class="hint">Adds PHAJ and Data Federalism with a few open tasks. You can edit or delete them.</span></div>`;$('#main').innerHTML=h;$('#starter').onclick=starter;return}
  if(!all){h+=`<div class="empty">Nothing has been shared with ${esc(S.email)} yet.<br>Ask Arun to add this email to a project.</div>`;$('#main').innerHTML=h;return}
  h+=`<div class="ov"><div class="dl">`;
  if(!dl.length)h+='<p class="mute" style="margin-top:14px">No upcoming deadlines.</p>';
- if(late.length)h+=`<h3>Overdue</h3>`+late.map(row).join('');
- if(soon.length)h+=`<h3>Next 60 days</h3>`+soon.map(row).join('');
- if(later.length)h+=`<h3>Later</h3>`+later.slice(0,8).map(row).join('');
+ if(late.length)h+=`<h3>Overdue</h3>`+late.map(dlRow).join('');
+ if(soon.length)h+=`<h3>Next 60 days</h3>`+soon.map(dlRow).join('');
+ if(later.length)h+=`<h3>Later</h3>`+later.slice(0,10).map(dlRow).join('');
  h+=`</div><div>`;
  const cnt=(arr,key,opts)=>opts.map(o=>[o,arr.filter(x=>(x[key]||opts[0])===o).length]).filter(x=>x[1]);
  const block=(title,arr,key,opts)=>{const c=cnt(arr,key,opts),n=arr.length;return n?`<div class="sumc"><h3>${title}</h3><div class="strip">${c.map(([o,v])=>`<span style="flex:${v};opacity:${.35+.65*(opts.indexOf(o)+1)/opts.length}" title="${esc(o)}: ${v}"></span>`).join('')}</div><div class="kv">${c.map(([o,v])=>`<span>${esc(o)} <b>${v}</b></span>`).join('')}</div></div>`:''};
  h+=block('Papers',S.data.papers,'status',PAPER_STAGES);
- if(S.owner){h+=block('PhD applications',S.data.phd,'status',PHD_STATUS);h+=block('Calls and fellowships',S.data.calls,'status',CALL_STATUS)}
+ if(S.owner){h+=block('PhD applications',S.data.phd,'status',PHD_STATUS);h+=block('Supervisors and contacts',S.data.people,'status',PEOPLE_STATUS);h+=block('Reading',S.data.reading,'status',READ_STATUS);h+=block('Calls and fellowships',S.data.calls,'status',CALL_STATUS)}
  const open=Object.values(S.tasks).flat().filter(t=>t.status!=='Done'&&(S.owner||t.assignee===S.email)).length;
  h+=`<div class="sumc"><h3>Projects</h3><div class="kv"><span>Active <b>${S.data.projects.filter(p=>(p.status||'Active')==='Active').length}</b></span><span>Open tasks${S.owner?'':' for you'} <b>${open}</b></span></div></div>`;
  if(S.owner)h+=`<p><button class="btn small" type="button" id="backup">Download a backup (JSON)</button></p>`;
- h+=`</div></div>`;$('#main').innerHTML=h;
- $('#main').querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>OPEN[+b.dataset.o]());
- const bk=$('#backup');if(bk)bk.onclick=backup}
+ h+=`</div></div>`;$('#main').innerHTML=h;bindOpen();
+ const bk=$('#backup');if(bk)bk.onclick=backup;const ic=$('#ics');if(ic)ic.onclick=()=>ics(dl)}
 
-/* ---------- papers board ---------- */
+/* ---------- weekly review ---------- */
+function review(){OPEN=[];const t=today(),wk=Date.now()-7*864e5,dl=deadlines();
+ const late=dl.filter(x=>days(x.d)<0),next7=dl.filter(x=>days(x.d)>=0&&days(x.d)<=7);
+ const changed=[];OWNER_COLS.forEach(c=>{if(c==='writing')return;S.data[c].forEach(x=>{if(ms(x.updatedAt)>=wk)changed.push({c,x})})});
+ Object.entries(S.tasks).forEach(([pid,ts])=>ts.forEach(x=>{if(ms(x.updatedAt)>=wk)changed.push({c:'tasks',x,pid})}));
+ changed.sort((a,b)=>ms(b.x.updatedAt)-ms(a.x.updatedAt));
+ const label={papers:'Paper',projects:'Project',phd:'PhD',calls:'Call',reading:'Reading',people:'Person',ideas:'Idea',tasks:'Task'};
+ const d14=[...Array(14)].map((_,i)=>addDays(t,i-13)),wByDay=d14.map(d=>S.data.writing.filter(w=>w.date===d).reduce((a,w)=>a+(parseInt(w.words,10)||0),0)),mx=Math.max(1,...wByDay);
+ const week=wByDay.slice(7).reduce((a,b)=>a+b,0);
+ const perPaper={};S.data.writing.filter(w=>w.date>=addDays(t,-6)&&w.date<=t).forEach(w=>perPaper[w.paperId]=(perPaper[w.paperId]||0)+(parseInt(w.words,10)||0));
+ const readDone=S.data.reading.filter(r=>r.status==='Read'&&ms(r.updatedAt)>=wk);
+ const newIdeas=S.data.ideas.filter(i=>ms(i.createdAt)>=wk);
+ const openPapers=S.data.papers.filter(p=>!['Published','Rejected','Shelved'].includes(p.status));
+ let h=`<div class="head"><h2>Weekly review</h2><span class="mute">${esc(fmt(addDays(t,-6)))} – ${esc(fmt(t))}</span></div><p class="lead">A Monday look back and ahead: what slipped, what’s due this week, and what moved.</p><div class="rv"><div>`;
+ h+=`<div class="sec"><h3>Overdue</h3>${late.length?late.map(dlRow).join(''):'<p class="mute">Nothing overdue.</p>'}</div>`;
+ h+=`<div class="sec"><h3>Due in the next 7 days</h3>${next7.length?next7.map(dlRow).join(''):'<p class="mute">Nothing due this week.</p>'}</div>`;
+ h+=`<div class="sec"><h3>Changed this week <span class="mute" style="font-family:'Public Sans',sans-serif;font-size:14px;font-weight:400">${changed.length}</span></h3>${changed.length?changed.slice(0,15).map(({c,x,pid})=>{OPEN.push(()=>edit(c,x,pid));return `<button type="button" class="li" data-o="${OPEN.length-1}"><span>${esc(String(x[SCHEMA[c].title]||'').slice(0,90))}</span><small>${label[c]} · ${esc(ago(x.updatedAt))}</small></button>`}).join(''):'<p class="mute">No changes in the last 7 days.</p>'}</div>`;
+ h+=`</div><div>`;
+ h+=`<div class="sec"><h3>Writing</h3><p style="margin:0">${week.toLocaleString()} words in the last 7 days</p><div class="spark" role="img" aria-label="Words written per day, last 14 days">${wByDay.map((v,i)=>`<i class="${v?'':'z'}" style="height:${Math.max(3,v/mx*100)}%" title="${esc(fmt(d14[i]))}: ${v} words"></i>`).join('')}</div><div class="sparkx"><span>${esc(fmt(d14[0]).replace(/ \d{4}$/,''))}</span><span>today</span></div>
+ ${Object.entries(perPaper).map(([pid,w])=>`<p style="margin:6px 0 0;font-size:14px">${esc(paperName(pid)||'Unknown paper')}: <b>${w.toLocaleString()}</b></p>`).join('')}
+ <form class="qa" id="wlog">${openPapers.length?`<select id="w_p" aria-label="Paper">${openPapers.map(p=>`<option value="${esc(p.id)}">${esc(p.title.slice(0,60))}</option>`).join('')}</select><input class="narrow" id="w_n" type="number" min="1" max="20000" placeholder="Words" aria-label="Words written"><input class="narrow" id="w_d" type="date" value="${t}" aria-label="Date"><button class="btn" type="submit">Log words</button>`:'<p class="mute" style="margin:0">Add a paper to start logging your writing.</p>'}</form></div>`;
+ h+=`<div class="sec"><h3>Reading finished this week</h3>${readDone.length?readDone.map(r=>{OPEN.push(()=>edit('reading',r));return `<button type="button" class="li" data-o="${OPEN.length-1}"><span>${esc(r.title)}</span><small>${esc((r.authors||'').slice(0,40))}</small></button>`}).join(''):'<p class="mute">None marked as read this week.</p>'}</div>`;
+ h+=`<div class="sec"><h3>New ideas</h3>${newIdeas.length?newIdeas.map(i=>`<p style="margin:6px 0;font-size:14px">${esc(i.text)}</p>`).join(''):'<p class="mute">No new ideas captured.</p>'}</div>`;
+ h+=`</div></div>`;$('#main').innerHTML=h;bindOpen();
+ $('#wlog').onsubmit=async e=>{e.preventDefault();const p=$('#w_p'),n=parseInt(($('#w_n')||{}).value,10);if(!p||!p.value||!n){toast('Choose a paper and enter the words written');return}
+  await B.add('writing',{paperId:p.value,words:String(n),date:$('#w_d').value||t,note:'',createdBy:S.email,createdAt:B.stamp(),updatedAt:B.stamp(),updatedBy:S.email});toast(`Logged ${n} words`)}}
+
+/* ---------- papers ---------- */
 function papers(){const ps=S.data.papers.filter(p=>match(p,['title','venue','coauthors','type','notes']));
  let h=`<div class="head"><h2>Papers</h2><input class="search" type="search" placeholder="Search papers" value="${esc(S.q)}" id="q" aria-label="Search papers">${S.owner?'<button class="btn pri" type="button" id="new">New paper</button>':''}</div>`;
  if(!S.data.papers.length){h+=`<div class="empty">No papers yet.${S.owner?'<br><button class="btn pri" type="button" id="new2">Add your first paper</button>':''}</div>`}
  else h+=`<div class="board">${BOARD_COLS.map(c=>{const it=ps.filter(p=>{const s=p.status||'Idea';return c==='Closed'?['Rejected','Shelved'].includes(s):s===c});
-  return `<section class="col" aria-label="${c}"><h3>${c}<span>${it.length||''}</span></h3>${it.map(p=>`<button type="button" class="card" data-id="${esc(p.id)}"><b>${esc(p.title)}</b><small>${esc([p.type,p.venue].filter(Boolean).join(' · '))}</small>${p.due||p.nextAction?`<small>${esc(p.nextAction||'Next action')}${p.due?` · <span style="color:var(--${tone(p.due)==='r'?'red':tone(p.due)==='a'?'amber':'mute'})">${esc(left(p.due))}</span>`:''}</small>`:''}<div class="row">${p.projectId?`<span class="pill">${esc(projName(p.projectId))}</span>`:''}${(p.members||[]).length?`<span class="pill b">shared</span>`:''}${c==='Closed'?stagePill(p.status):''}</div></button>`).join('')}</section>`}).join('')}</div>`;
- $('#main').innerHTML=h;bindSearch();
+  return `<section class="col" aria-label="${c}"><h3>${c}<span>${it.length||''}</span></h3>${it.map(p=>{const tgt=parseInt(p.wordTarget,10),w=wordsFor(p.id);return `<div class="card" role="button" tabindex="0" data-id="${esc(p.id)}"><b>${esc(p.title)}</b><small>${esc([p.type,p.venue].filter(Boolean).join(' · '))}</small>${p.due||p.nextAction?`<small>${esc(p.nextAction||'Next action')}${p.due?` · <span style="color:var(--${tone(p.due)==='r'?'red':tone(p.due)==='a'?'amber':'mute'})">${esc(left(p.due))}</span>`:''}</small>`:''}${tgt?`<div class="bar2"><i style="width:${Math.min(100,w/tgt*100)}%"></i></div><small>${w.toLocaleString()} of ${tgt.toLocaleString()} words</small>`:''}<div class="row">${p.projectId&&projName(p.projectId)?`<span class="pill">${esc(projName(p.projectId))}</span>`:''}${(p.members||[]).length?`<span class="pill b">shared</span>`:''}${p.public&&['Accepted','Published'].includes(p.status)?`<span class="pill g">on akpk.me</span>`:''}${c==='Closed'?stagePill(p.status):''}${tagHtml(p)}</div></div>`}).join('')}</section>`}).join('')}</div>`;
+ $('#main').innerHTML=h;bindSearch();bindTags($('#main'));
  [$('#new'),$('#new2')].forEach(b=>b&&(b.onclick=()=>edit('papers',null)));
- $('#main').querySelectorAll('.card').forEach(b=>b.onclick=()=>edit('papers',S.data.papers.find(p=>p.id===b.dataset.id)))}
+ $('#main').querySelectorAll('.card').forEach(b=>{const go=()=>edit('papers',byId('papers',b.dataset.id));b.onclick=go;b.onkeydown=e=>{if(e.key==='Enter'&&e.target===b)go()}})}
 
 /* ---------- projects ---------- */
-function projects(){const ps=S.data.projects.slice().sort((a,b)=>['Active','Paused','Completed'].indexOf(a.status||'Active')-['Active','Paused','Completed'].indexOf(b.status||'Active')||String(a.title).localeCompare(b.title));
+function projects(){const ord=['Active','Paused','Completed'],ps=S.data.projects.slice().sort((a,b)=>ord.indexOf(a.status||'Active')-ord.indexOf(b.status||'Active')||String(a.title).localeCompare(b.title));
  if(!S.proj||!ps.find(p=>p.id===S.proj))S.proj=ps[0]?ps[0].id:null;
  let h=`<div class="head"><h2>Projects</h2>${S.owner?'<button class="btn pri" type="button" id="new">New project</button>':''}</div>`;
  if(!ps.length){$('#main').innerHTML=h+`<div class="empty">No projects yet.</div>`;const n=$('#new');if(n)n.onclick=()=>edit('projects',null);return}
- const p=ps.find(x=>x.id===S.proj),ts=(S.tasks[p.id]||[]).filter(t=>match(t,['title','notes','assignee']));
+ const p=ps.find(x=>x.id===S.proj),ts=S.tasks[p.id]||[];
+ const lp=S.data.papers.filter(x=>x.projectId===p.id),lr=S.data.reading.filter(x=>x.projectId===p.id);
  h+=`<div class="pj"><div class="plist">${ps.map(x=>{const open=(S.tasks[x.id]||[]).filter(t=>t.status!=='Done').length;return `<button type="button" data-id="${esc(x.id)}" aria-current="${x.id===p.id}"><b>${esc(x.title)}</b><small>${esc(x.status||'Active')} · ${open} open task${open===1?'':'s'}</small></button>`}).join('')}</div>
- <div class="pd"><h3>${esc(p.title)}</h3><div class="meta">${stagePill(p.status||'Active')}${p.end?`<span class="pill">ends ${esc(fmt(p.end))}</span>`:''}${p.link?`<a href="${esc(p.link)}" target="_blank" rel="noopener">Open link</a>`:''}${S.owner?'<button class="btn small" type="button" id="editp">Edit project</button>':''}</div>
+ <div class="pd"><h3>${esc(p.title)}</h3><div class="meta">${stagePill(p.status||'Active')}${p.end?`<span class="pill">ends ${esc(fmt(p.end))}</span>`:''}${p.link?`<a href="${esc(p.link)}" target="_blank" rel="noopener">Open link</a>`:''}${tagHtml(p)}${S.owner?'<button class="btn small" type="button" id="editp">Edit project</button>':''}</div>
  ${p.summary?`<p style="color:var(--sub);margin:0 0 10px;max-width:70ch">${esc(p.summary)}</p>`:''}
  <div class="members"><span class="mute" style="background:none;padding-left:0">People:</span><span>Arun (owner)</span>${(p.members||[]).map(m=>`<span>${esc(m)}</span>`).join('')}</div>
  <form class="qa" id="qa"><input id="qt" placeholder="Add a task and press Enter" aria-label="New task" maxlength="200"><button class="btn" type="submit">Add</button></form>
  <div class="board tboard">${['To do','Doing','Done'].map(c=>{const it=ts.filter(t=>(t.status||'To do')===c).sort((a,b)=>String(a.due||'9').localeCompare(String(b.due||'9')));
   return `<section class="col" aria-label="${c}"><h3>${c}<span>${it.length||''}</span></h3>${it.map(t=>`<button type="button" class="card" data-t="${esc(t.id)}"><b>${esc(t.title)}</b><small>${esc(t.assignee?(t.assignee===S.email?'You':t.assignee):'Unassigned')}${t.due?` · <span style="color:var(--${tone(t.due)==='r'&&c!=='Done'?'red':'mute'})">${esc(fmt(t.due))}</span>`:''}</small></button>`).join('')}</section>`}).join('')}</div>
- ${(()=>{const lp=S.data.papers.filter(x=>x.projectId===p.id);return lp.length?`<h3 style="font-size:17px;margin:20px 0 8px">Papers in this project</h3>${lp.map(x=>`<p style="margin:4px 0">${stagePill(x.status||'Idea')} ${esc(x.title)}</p>`).join('')}`:''})()}
+ ${lp.length?`<h3 style="font-size:17px;margin:20px 0 8px">Papers in this project</h3>${lp.map(x=>`<p style="margin:4px 0">${stagePill(x.status||'Idea')} ${esc(x.title)}</p>`).join('')}`:''}
+ ${S.owner&&lr.length?`<h3 style="font-size:17px;margin:20px 0 8px">Reading for this project</h3>${lr.map(x=>`<p style="margin:4px 0">${stagePill(x.status||'To read')} ${esc(x.title)}</p>`).join('')}`:''}
+ ${S.owner&&p.zotero?`<div class="zot"><h3>From Zotero</h3><div id="zbox" class="mute">Loading…</div></div>`:''}
  </div></div>`;
- $('#main').innerHTML=h;
+ $('#main').innerHTML=h;bindTags($('#main'));
  const n=$('#new');if(n)n.onclick=()=>edit('projects',null);
  const ep=$('#editp');if(ep)ep.onclick=()=>edit('projects',p);
  $('#main').querySelectorAll('.plist button').forEach(b=>b.onclick=()=>{S.proj=b.dataset.id;render()});
- $('#main').querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>edit('tasks',(S.tasks[p.id]||[]).find(t=>t.id===b.dataset.t),p.id));
+ $('#main').querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>edit('tasks',ts.find(t=>t.id===b.dataset.t),p.id));
  $('#qa').onsubmit=async e=>{e.preventDefault();const v=$('#qt').value.trim();if(!v)return;$('#qt').value='';
-  await B.addTask(p.id,{title:v.slice(0,200),status:'To do',assignee:S.email,due:'',notes:'',createdBy:S.email,createdAt:B.stamp(),updatedAt:B.stamp(),updatedBy:S.email});toast('Task added')}}
+  await B.addTask(p.id,{title:v.slice(0,200),status:'To do',assignee:S.email,due:'',notes:'',createdBy:S.email,createdAt:B.stamp(),updatedAt:B.stamp(),updatedBy:S.email});toast('Task added')};
+ if(S.owner&&p.zotero)zItems(p.zotero).then(items=>{const box=$('#zbox');if(!box)return;
+  if(!items.length){box.textContent='This Zotero collection is empty.';return}
+  const have=new Set(S.data.reading.map(r=>(r.doi||r.title||'').toLowerCase()));
+  box.className='';box.innerHTML=items.map((z,i)=>`<div class="zi"><div>${esc(z.title)}<small>${esc([z.authors,z.year,z.venue].filter(Boolean).join(' · '))}</small></div>${have.has((z.doi||z.title).toLowerCase())?'<span class="pill g">in reading</span>':`<button class="btn small" type="button" data-z="${i}">Add to reading</button>`}</div>`).join('');
+  box.querySelectorAll('[data-z]').forEach(b=>b.onclick=async()=>{const z=items[+b.dataset.z];b.disabled=true;await B.add('reading',{...z,status:'To read',projectId:p.id,tags:[],notes:'',createdBy:S.email,createdAt:B.stamp(),updatedAt:B.stamp(),updatedBy:S.email});toast('Added to reading list')})})
+  .catch(e=>{const box=$('#zbox');if(box)box.textContent=e.message==='nokey'?'Connect Zotero first (Reading tab → Connect Zotero).':'Could not load from Zotero. Check the key in Reading → Connect Zotero.'})}
 
-/* ---------- phd / calls tables ---------- */
+/* ---------- reading ---------- */
+function reading(){const items=S.data.reading.filter(x=>match(x,['title','authors','venue','notes','doi'])).filter(x=>!S.f.st||(x.status||'To read')===S.f.st).filter(x=>!S.f.pj||x.projectId===S.f.pj)
+  .sort((a,b)=>READ_STATUS.indexOf(a.status||'To read')-READ_STATUS.indexOf(b.status||'To read')||ms(b.createdAt)-ms(a.createdAt));
+ let h=`<div class="head"><h2>Reading list</h2><input class="search" type="search" placeholder="Search reading" value="${esc(S.q)}" id="q" aria-label="Search reading"><button class="btn" type="button" id="zset">${S.zot&&S.zot.key?'Zotero connected':'Connect Zotero'}</button><button class="btn" type="button" id="new">Add by hand</button></div>
+ <form class="qa" id="doiform" style="margin-top:0"><input id="doi" placeholder="Paste a DOI or a link containing one, e.g. 10.1038/s41586-020-2649-2" aria-label="DOI or link"><button class="btn pri" type="submit" id="doibtn">Add</button></form>`;
+ h+=`<div class="chips">${['',...READ_STATUS].map(s=>`<button type="button" class="chip" data-s="${esc(s)}" aria-pressed="${(S.f.st||'')===s}">${s||'All'}</button>`).join('')}${S.data.projects.length?`<select class="chip" id="pjf" aria-label="Filter by project"><option value="">All projects</option>${S.data.projects.map(p=>`<option value="${esc(p.id)}"${S.f.pj===p.id?' selected':''}>${esc(p.title)}</option>`).join('')}</select>`:''}</div>`;
+ h+=!S.data.reading.length?`<div class="empty">Your reading list is empty. Paste a DOI above to add the first item.</div>`:
+  `<table class="list"><thead><tr><th>Title</th><th class="hm">For</th><th>Status</th></tr></thead><tbody>${items.map(x=>`<tr data-id="${esc(x.id)}" tabindex="0"><td><b>${esc(x.title)}</b><small>${esc([x.authors,x.year,x.venue].filter(Boolean).join(' · '))}</small><div>${tagHtml(x)}</div></td><td class="hm"><small>${esc([projName(x.projectId),paperName(x.paperId)].filter(Boolean).join(' · ')||'–')}</small></td><td>${stagePill(x.status||'To read')}</td></tr>`).join('')}</tbody></table>`;
+ $('#main').innerHTML=h;bindSearch();bindTags($('#main'));
+ $('#new').onclick=()=>edit('reading',null);$('#zset').onclick=zotSettings;
+ $('#main').querySelectorAll('.chip[data-s]').forEach(c=>c.onclick=()=>{S.f.st=c.dataset.s;render()});
+ const pf=$('#pjf');if(pf)pf.onchange=()=>{S.f.pj=pf.value;render()};
+ $('#main').querySelectorAll('tr[data-id]').forEach(r=>{const go=()=>edit('reading',byId('reading',r.dataset.id));r.onclick=go;r.onkeydown=e=>{if(e.key==='Enter')go()}});
+ $('#doiform').onsubmit=async e=>{e.preventDefault();const raw=$('#doi').value.trim();if(!raw)return;const doi=findDoi(raw);
+  if(!doi){const isUrl=/^https?:\/\//i.test(raw);edit('reading',null,null,{link:isUrl?raw:'',title:isUrl?'':raw});return}
+  if(S.data.reading.some(r=>(r.doi||'').toLowerCase()===doi.toLowerCase())){toast('Already in your reading list');return}
+  $('#doibtn').disabled=true;try{const m=await crossref(doi);await B.add('reading',{...m,status:'To read',tags:[],notes:'',createdBy:S.email,createdAt:B.stamp(),updatedAt:B.stamp(),updatedBy:S.email});$('#doi').value='';toast('Added: '+m.title.slice(0,60))}
+  catch(x){edit('reading',null,null,{doi,link:'https://doi.org/'+doi});toast('Could not look up that DOI. Fill in the details by hand.')}finally{const b=$('#doibtn');if(b)b.disabled=false}}}
+
+/* ---------- people / phd / calls tables ---------- */
 function table(col,title,statusList,cols){const items=S.data[col].filter(x=>match(x,cols.search)).filter(x=>!S.f.st||(x.status||statusList[0])===S.f.st)
   .sort((a,b)=>String(a[cols.date]||'9999').localeCompare(String(b[cols.date]||'9999')));
  const present=statusList.filter(s=>S.data[col].some(x=>(x.status||statusList[0])===s));
- let h=`<div class="head"><h2>${title}</h2><input class="search" type="search" placeholder="Search" value="${esc(S.q)}" id="q" aria-label="Search ${title}"><button class="btn pri" type="button" id="new">Add ${SCHEMA[col].one}</button></div>`;
+ let h=`<div class="head"><h2>${title}</h2><input class="search" type="search" placeholder="Search" value="${esc(S.q)}" id="q" aria-label="Search ${title}"><button class="btn pri" type="button" id="new">Add ${SCHEMA[col].one}</button></div>${cols.lead?`<p class="lead">${cols.lead}</p>`:''}`;
  if(present.length>1)h+=`<div class="chips">${['',...present].map(s=>`<button type="button" class="chip" data-s="${esc(s)}" aria-pressed="${(S.f.st||'')===s}">${s||'All'}</button>`).join('')}</div>`;
  if(!S.data[col].length)h+=`<div class="empty">Nothing here yet.</div>`;
  else h+=`<table class="list"><thead><tr>${cols.head.map(x=>`<th${x[1]?' class="hm"':''}>${x[0]}</th>`).join('')}</tr></thead><tbody>${items.map(x=>`<tr data-id="${esc(x.id)}" tabindex="0">${cols.row(x)}</tr>`).join('')}</tbody></table>`;
- $('#main').innerHTML=h;bindSearch();
+ $('#main').innerHTML=h;bindSearch();bindTags($('#main'));
  $('#new').onclick=()=>edit(col,null);
  $('#main').querySelectorAll('.chip').forEach(c=>c.onclick=()=>{S.f.st=c.dataset.s;render()});
- $('#main').querySelectorAll('tr[data-id]').forEach(r=>{const go=()=>edit(col,S.data[col].find(x=>x.id===r.dataset.id));r.onclick=go;r.onkeydown=e=>{if(e.key==='Enter')go()}})}
+ $('#main').querySelectorAll('tr[data-id]').forEach(r=>{const go=()=>edit(col,byId(col,r.dataset.id));r.onclick=go;r.onkeydown=e=>{if(e.key==='Enter')go()}})}
 const dateCell=d=>d?`<span class="num">${esc(fmt(d))}</span><small style="color:var(--${tone(d)==='r'?'red':tone(d)==='a'?'amber':'mute'})">${esc(left(d))}</small>`:'<span class="mute">–</span>';
+function people(){table('people','People and outreach',PEOPLE_STATUS,{date:'followUp',search:['name','institution','kind','fit','notes','email'],lead:'Potential supervisors, collaborators and editors. Follow-up dates show up in your Overview.',
+ head:[['Name'],['Follow up'],['Last contact',1],['Linked to',1],['Status']],
+ row:x=>`<td><b>${esc(x.name)}</b><small>${esc([x.kind,x.institution].filter(Boolean).join(' · '))}</small><div>${tagHtml(x)}</div></td><td>${['Declined','Positive'].includes(x.status)?'<span class="mute">–</span>':dateCell(x.followUp)}</td><td class="hm"><span class="num">${esc(fmt(x.lastContact))||'–'}</span></td><td class="hm"><small>${esc((byId('phd',x.phdId)||{}).university||'–')}</small></td><td>${stagePill(x.status||'Not contacted')}</td>`})}
 function phd(){table('phd','PhD applications',PHD_STATUS,{date:'deadline',search:['university','programme','country','supervisor','notes'],
  head:[['University and programme'],['Deadline'],['Funding',1],['Checklist',1],['Status']],
- row:x=>{const done=CHECK.filter(c=>(x.checklist||{})[c]).length;return `<td><b>${esc(x.university)}</b><small>${esc([x.programme,x.country].filter(Boolean).join(' · '))}</small></td><td>${dateCell(x.deadline)}</td><td class="hm">${esc(x.funding||'')}</td><td class="hm"><span class="prog"><i><b style="width:${done/CHECK.length*100}%"></b></i>${done}/${CHECK.length}</span></td><td>${stagePill(x.status||'Watching')}</td>`}})}
+ row:x=>{const done=CHECK.filter(c=>(x.checklist||{})[c]).length,pp=S.data.people.filter(p=>p.phdId===x.id).length;return `<td><b>${esc(x.university)}</b><small>${esc([x.programme,x.country].filter(Boolean).join(' · '))}${pp?` · ${pp} contact${pp>1?'s':''}`:''}</small><div>${tagHtml(x)}</div></td><td>${dateCell(x.deadline)}</td><td class="hm">${esc(x.funding||'')}</td><td class="hm"><span class="prog"><i><b style="width:${done/CHECK.length*100}%"></b></i>${done}/${CHECK.length}</span></td><td>${stagePill(x.status||'Watching')}</td>`}})}
 function calls(){table('calls','Calls, fellowships and grants',CALL_STATUS,{date:'deadline',search:['name','organiser','kind','location','notes'],
  head:[['Name'],['Deadline'],['Kind',1],['Event',1],['Status']],
- row:x=>`<td><b>${esc(x.name)}</b><small>${esc([x.organiser,x.location].filter(Boolean).join(' · '))}</small></td><td>${dateCell(x.deadline)}</td><td class="hm">${esc(x.kind||'')}</td><td class="hm num">${esc(fmt(x.eventDate))}</td><td>${stagePill(x.status||'Considering')}</td>`})}
+ row:x=>`<td><b>${esc(x.name)}</b><small>${esc([x.organiser,x.location].filter(Boolean).join(' · '))}</small><div>${tagHtml(x)}</div></td><td>${dateCell(x.deadline)}</td><td class="hm">${esc(x.kind||'')}</td><td class="hm num">${esc(fmt(x.eventDate))}</td><td>${stagePill(x.status||'Considering')}</td>`})}
 
-function bindSearch(){const q=$('#q');if(!q)return;q.oninput=()=>{S.q=q.value;const pos=q.selectionStart;render();const n=$('#q');n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}}}
+/* ---------- ideas ---------- */
+function ideas(){const items=S.data.ideas.filter(x=>match(x,['text'])).sort((a,b)=>ms(b.createdAt)-ms(a.createdAt));
+ let h=`<div class="head"><h2>Ideas inbox</h2><input class="search" type="search" placeholder="Search ideas" value="${esc(S.q)}" id="q" aria-label="Search ideas"></div><p class="lead">Catch ideas quickly. Turn the good ones into a paper or a project later.</p>
+ <form class="qa" id="iform" style="margin-top:0"><textarea id="itext" rows="2" placeholder="An idea, a question, a dataset to look at…" aria-label="New idea" maxlength="2000"></textarea><input class="narrow" id="itags" placeholder="tags" aria-label="Tags, comma-separated"><button class="btn pri" type="submit">Save idea</button></form>`;
+ h+=items.length?items.map(i=>`<div class="idea"><p>${esc(i.text)}</p><div class="row"><small>${esc(ago(i.createdAt))} ${tagHtml(i)}</small><button class="btn small" type="button" data-to="papers" data-i="${esc(i.id)}">Make it a paper</button><button class="btn small" type="button" data-to="projects" data-i="${esc(i.id)}">Make it a project</button><button class="btn small" type="button" data-e="${esc(i.id)}">Edit</button></div></div>`).join(''):`<div class="empty">No ideas yet.</div>`;
+ $('#main').innerHTML=h;bindSearch();bindTags($('#main'));
+ $('#iform').onsubmit=async e=>{e.preventDefault();const v=$('#itext').value.trim();if(!v)return;
+  await B.add('ideas',{text:v.slice(0,2000),tags:parseTags($('#itags').value),createdBy:S.email,createdAt:B.stamp(),updatedAt:B.stamp(),updatedBy:S.email});toast('Idea saved')};
+ $('#itext').onkeydown=e=>{if(e.key==='Enter'&&(e.metaKey||e.ctrlKey))$('#iform').requestSubmit()};
+ $('#main').querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>edit('ideas',byId('ideas',b.dataset.e)));
+ $('#main').querySelectorAll('[data-to]').forEach(b=>b.onclick=()=>{const i=byId('ideas',b.dataset.i);const first=i.text.split('\n')[0].slice(0,200);
+  const pre=b.dataset.to==='papers'?{title:first,status:'Idea',notes:i.text,tags:i.tags||[]}:{title:first,status:'Active',summary:i.text,tags:i.tags||[]};
+  edit(b.dataset.to,null,null,pre,i.id)})}
+
+/* ---------- global search ---------- */
+function searchView(){const q=S.gq.trim().toLowerCase(),tag=q.startsWith('#')?q.slice(1):'';OPEN=[];
+ const hit=(o,keys)=>tag?tagsOf(o).includes(tag):keys.some(k=>String(o[k]||'').toLowerCase().includes(q))||tagsOf(o).some(t=>t.includes(q));
+ const groups=[['papers','Papers',['title','venue','coauthors','notes','nextAction']],['projects','Projects',['title','summary']],['reading','Reading',['title','authors','venue','notes']],['people','People',['name','institution','fit','notes']],['phd','PhD',['university','programme','country','supervisor','notes']],['calls','Calls',['name','organiser','notes']],['ideas','Ideas',['text']]].filter(g=>S.owner||['papers','projects'].includes(g[0]));
+ let total=0,h=`<div class="head"><h2>${tag?'Tagged #'+esc(tag):'Results for “'+esc(S.gq.trim())+'”'}</h2><button class="btn small" type="button" id="clearq">Clear search</button></div>`;
+ groups.forEach(([c,l,keys])=>{const r=S.data[c].filter(o=>hit(o,keys));if(!r.length)return;total+=r.length;
+  h+=`<div class="sec"><h3>${l} <span class="mute" style="font-family:'Public Sans',sans-serif;font-size:14px;font-weight:400">${r.length}</span></h3>${r.map(o=>{OPEN.push(()=>edit(c,o));const t=o[SCHEMA[c].title]||'';return `<button type="button" class="li" data-o="${OPEN.length-1}"><span>${esc(String(t).slice(0,100))}</span><small>${esc(o.status||'')}</small></button>`}).join('')}</div>`});
+ if(!tag){const tr=[];Object.entries(S.tasks).forEach(([pid,ts])=>ts.forEach(t=>{if(hit(t,['title','notes']))tr.push([pid,t])}));
+  if(tr.length){total+=tr.length;h+=`<div class="sec"><h3>Tasks</h3>${tr.map(([pid,t])=>{OPEN.push(()=>edit('tasks',t,pid));return `<button type="button" class="li" data-o="${OPEN.length-1}"><span>${esc(t.title)}</span><small>${esc(projName(pid))}</small></button>`}).join('')}</div>`}}
+ if(!total)h+=`<div class="empty">Nothing matches.</div>`;
+ const allTags=[...new Set(OWNER_COLS.flatMap(c=>S.data[c].flatMap(tagsOf)))].sort();
+ if(allTags.length)h+=`<p style="margin-top:20px" class="mute">All tags: ${allTags.map(t=>`<span class="tag" role="button" tabindex="0" data-tag="${esc(t)}">#${esc(t)}</span>`).join('')}</p>`;
+ $('#main').innerHTML=h;bindOpen();bindTags($('#main'));$('#clearq').onclick=()=>setGlobal('')}
+function setGlobal(v,silent){S.gq=v;const g=$('#gs');if(g&&g.value!==v)g.value=v;if(!silent)render()}
+$('#gs').oninput=e=>{S.gq=e.target.value;render()};
+
+function bindSearch(){const q=$('#q');if(!q)return;q.oninput=()=>{S.q=q.value;const pos=q.selectionStart;render();const n=$('#q');if(!n)return;n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}}}
 
 /* ---------- editor ---------- */
 let ED=null;
-function edit(col,item,pid){const sc=SCHEMA[col],isNew=!item,v=item||{};
+function edit(col,item,pid,pre,fromIdea){if(!item&&col!=='tasks'&&!S.owner)return;const sc=SCHEMA[col],isNew=!item,v=item||{...(pre||{})};
  const canAll=S.owner||(col==='tasks');const canDel=!isNew&&(S.owner||(col==='tasks'&&v.createdBy===S.email));
- if(isNew&&!S.owner&&col!=='tasks')return;
- ED={col,id:v.id,pid};
+ ED={col,id:isNew?null:v.id,pid,fromIdea,prev:isNew?{}:{...v}};
  $('#dtitle').textContent=(isNew?'New ':'Edit ')+sc.one;
- const members=col==='tasks'?['',S.ownerEmail||'',...((S.data.projects.find(p=>p.id===pid)||{}).members||[])]:[];
- $('#dbody').innerHTML=sc.fields.filter(f=>!(f.owner&&!S.owner)).map(f=>{const id='f_'+f.k,dis=!canAll&&!f.c?' disabled':'',val=v[f.k];
-  let input;
-  if(f.t==='select')input=`<select id="${id}"${dis}>${f.o.map(o=>`<option${(val||(isNew&&f.k==='status'?f.o[0]:''))===o?' selected':''}>${esc(o)}</option>`).join('')}${!f.o.includes(val)&&val?`<option selected>${esc(val)}</option>`:''}${f.k!=='status'&&!val?'<option value="" selected>–</option>':''}</select>`;
-  else if(f.t==='project')input=`<select id="${id}"${dis}><option value="">None</option>${S.data.projects.map(p=>`<option value="${esc(p.id)}"${val===p.id?' selected':''}>${esc(p.title)}</option>`).join('')}</select>`;
+ const members=col==='tasks'?((byId('projects',pid)||{}).members||[]):[];
+ $('#dbody').innerHTML=sc.fields.filter(f=>!(f.owner&&!S.owner)).map(f=>{const id='f_'+f.k,dis=!canAll&&!f.c?' disabled':'',val=v[f.k];let input;
+  if(f.t==='select')input=`<select id="${id}"${dis}>${(!val&&f.k!=='status')?'<option value="" selected>–</option>':''}${f.o.map(o=>`<option${(val||(f.k==='status'?f.o[0]:''))===o?' selected':''}>${esc(o)}</option>`).join('')}${val&&!f.o.includes(val)?`<option selected>${esc(val)}</option>`:''}</select>`;
+  else if(f.t==='project'||f.t==='paper'||f.t==='phd'){const src={project:'projects',paper:'papers',phd:'phd'}[f.t],tk=SCHEMA[src].title;input=`<select id="${id}"${dis}><option value="">None</option>${S.data[src].map(p=>`<option value="${esc(p.id)}"${val===p.id?' selected':''}>${esc(String(p[tk]||'').slice(0,70))}</option>`).join('')}</select>`}
   else if(f.t==='assignee'){const opts=[...new Set([S.email,...members].filter(Boolean))];input=`<select id="${id}"><option value="">Unassigned</option>${opts.map(m=>`<option value="${esc(m)}"${(val||(isNew?S.email:''))===m?' selected':''}>${esc(m===S.email?'Me ('+m+')':m)}</option>`).join('')}</select>`}
+  else if(f.t==='zotero')input=`<select id="${id}"><option value="">${S.zot&&S.zot.key?'None':'Connect Zotero in the Reading tab first'}</option>${val?`<option value="${esc(val)}" selected>${esc(val)}</option>`:''}</select>`;
   else if(f.t==='textarea')input=`<textarea id="${id}"${dis} maxlength="5000">${esc(val)}</textarea>`;
   else if(f.t==='emails')input=`<input id="${id}" value="${esc((val||[]).join(', '))}" placeholder="name@gmail.com, other@university.edu"><span class="hint">They sign in with this Google account. Leave empty to keep it private.</span>`;
-  else if(f.t==='checks')input=`<div class="cbs">${f.o.map((o,i)=>`<label><input type="checkbox" data-c="${esc(o)}"${(val||{})[o]?' checked':''}${dis}>${esc(o)}</label>`).join('')}</div>`;
-  else input=`<input id="${id}" type="${f.t==='date'?'date':f.t==='url'?'url':'text'}" value="${esc(val)}"${f.req?' required':''}${dis} maxlength="${f.t==='url'?600:300}">`;
-  return `<div class="f${f.w?' w':''}">${f.t==='checks'?`<span class="lbl">${f.l}</span>`:`<label for="${id}">${f.l}</label>`}${input}</div>`}).join('');
- $('#ddel').hidden=!canDel;$('#dlg').showModal();const first=$('#dbody input:not([disabled]),#dbody select:not([disabled])');if(first&&isNew)first.focus()}
+  else if(f.t==='tags')input=`<input id="${id}" value="${esc(tagsOf(v).join(', '))}" placeholder="pfms, health, llm"${dis}>`;
+  else if(f.t==='checks')input=`<div class="cbs">${f.o.map(o=>`<label><input type="checkbox" data-c="${esc(o)}"${(val||{})[o]?' checked':''}${dis}>${esc(o)}</label>`).join('')}</div>`;
+  else if(f.t==='check')input=`<div class="one"><label><input type="checkbox" id="${id}"${val?' checked':''}>${esc(f.l)}</label></div>`;
+  else if(f.t==='doi')input=`<div class="inl"><input id="${id}" value="${esc(val)}" placeholder="10.xxxx/… or a link"><button class="btn" type="button" id="fill">Fill details</button></div>`;
+  else input=`<input id="${id}" type="${f.t==='date'?'date':f.t==='url'?'url':f.t==='number'?'number':'text'}" value="${esc(val)}"${dis} maxlength="${f.t==='url'?600:300}"${f.t==='number'?' min="0"':''}>`;
+  return `<div class="f${f.w?' w':''}">${f.t==='check'?'':f.t==='checks'?`<span class="lbl">${f.l}</span>`:`<label for="${id}">${f.l}</label>`}${input}${f.hint?`<span class="hint">${esc(f.hint)}</span>`:''}</div>`}).join('');
+ const dk=DATEKEY[col],cal=$('#dcal');
+ if(dk&&v[dk]){cal.hidden=false;cal.href=gcal(col==='people'?'Follow up: '+v.name:col==='phd'?'Apply: '+v.university:col==='papers'?(v.nextAction||'Next action')+': '+v.title:v[sc.title]||'',v[dk],v.link||'')}else cal.hidden=true;
+ $('#ddel').hidden=!canDel;$('#dlg').showModal();
+ const fb=$('#fill');if(fb)fb.onclick=async()=>{const doi=findDoi($('#f_doi').value);if(!doi){toast('No DOI found in that text');return}fb.disabled=true;
+  try{const m=await crossref(doi);['title','authors','year','venue','link'].forEach(k=>{const el=$('#f_'+k);if(el&&m[k])el.value=m[k]});$('#f_doi').value=doi}catch(e){toast('Could not look up that DOI')}fb.disabled=false};
+ const zs=$('#f_zotero');if(zs&&S.zot&&S.zot.key)zCollections().then(cs=>{const cur=zs.value;zs.innerHTML='<option value="">None</option>'+cs.map(c=>`<option value="${esc(c.key)}"${c.key===cur?' selected':''}>${esc(c.name)}</option>`).join('')}).catch(()=>{});
+ const first=$('#dbody input:not([disabled]):not([type=checkbox]),#dbody textarea:not([disabled])');if(first&&isNew)first.focus()}
 function collect(){const sc=SCHEMA[ED.col],out={};
  sc.fields.forEach(f=>{if(f.owner&&!S.owner)return;const el=$('#f_'+f.k);
-  if(f.t==='checks'){const o={};$('#dbody').querySelectorAll('[data-c]').forEach(c=>{if(c.checked)o[c.dataset.c]=true});if(S.owner||ED.col==='tasks')out[f.k]=o;return}
+  if(f.t==='checks'){const o={};$('#dbody').querySelectorAll('[data-c]').forEach(c=>{if(c.checked)o[c.dataset.c]=true});if(S.owner)out[f.k]=o;return}
   if(!el||el.disabled)return;
-  if(f.t==='emails')out[f.k]=parseEmails(el.value);else out[f.k]=el.value.trim()});
+  if(f.t==='emails')out[f.k]=parseEmails(el.value);else if(f.t==='tags')out[f.k]=parseTags(el.value);else if(f.t==='check')out[f.k]=el.checked;else out[f.k]=el.value.trim()});
  return out}
-$('#dform').onsubmit=async e=>{e.preventDefault();const v=collect(),{col,id,pid}=ED;
- const req=SCHEMA[col].fields.find(f=>f.req);if(req&&!v[req.k]){$('#f_'+req.k).focus();return}
+async function syncPublication(id,v,prev){if(!S.owner||!id)return;const show=v.public&&['Accepted','Published'].includes(v.status);
+ if(show)await B.setDoc('publications',id,{title:v.title||'',authors:v.authors||['Arun Kumar P K',v.coauthors].filter(Boolean).join(', '),venue:v.venue||'',year:v.year||'',type:v.type||'',status:v.status,link:v.link||''});
+ else if(prev&&prev.public&&['Accepted','Published'].includes(prev.status))await B.remove('publications',id)}
+$('#dform').onsubmit=async e=>{e.preventDefault();
+ if(ED.col==='_zot'){const uid=$('#z_uid').value.trim(),key=$('#z_key').value.trim();if(!uid||!key){$('#z_msg').textContent='Enter both.';return}
+  const old=S.zot;S.zot={userId:uid,key};S.zc=null;S.zitems={};$('#z_msg').textContent='Checking with Zotero…';
+  try{const c=await zCollections();await B.setMeta('zotero',{userId:uid,key});$('#dlg').close();toast(`Zotero connected: ${c.length} collection${c.length===1?'':'s'}`);render()}catch(x){S.zot=old;$('#z_msg').innerHTML='<span class="err">Zotero did not accept that user ID and key. Check both, and that the key allows library access.</span>'}return}
+ const v=collect(),{col,id,pid,fromIdea,prev}=ED;
+ const req=SCHEMA[col].fields.find(f=>f.req);if(req&&!v[req.k]){const el=$('#f_'+req.k);if(el)el.focus();toast(req.l+' is required');return}
  v.updatedAt=B.stamp();v.updatedBy=S.email;
  $('#dlg').close();
  if(col==='tasks'){if(id)await B.updateTask(pid,id,v);else await B.addTask(pid,{...v,createdBy:S.email,createdAt:B.stamp()})}
- else if(id)await B.update(col,id,v);
- else{if((col==='papers'||col==='projects')&&!v.members)v.members=[];await B.add(col,{...v,createdBy:S.email,createdAt:B.stamp()})}
- toast('Saved')};
-$('#ddel').onclick=async()=>{const {col,id,pid}=ED;const b=$('#ddel');
+ else if(id){await B.update(col,id,v);if(col==='papers')await syncPublication(id,{...prev,...v},prev)}
+ else{if((col==='papers'||col==='projects')&&!v.members)v.members=[];const nid=await B.add(col,{...v,createdBy:S.email,createdAt:B.stamp()});
+  if(col==='papers')await syncPublication(nid,v,null);
+  if(fromIdea)await B.remove('ideas',fromIdea)}
+ const merged={...prev,...v};toast(col==='papers'&&merged.public&&['Accepted','Published'].includes(merged.status)?'Saved, and shown on akpk.me':'Saved')};
+$('#ddel').onclick=async()=>{const {col,id,pid,prev}=ED;const b=$('#ddel');
  if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Click again to delete';setTimeout(()=>{b.dataset.sure='';b.textContent='Delete'},3000);return}
  b.dataset.sure='';b.textContent='Delete';$('#dlg').close();
- if(col==='tasks')await B.removeTask(pid,id);else await B.remove(col,id);toast('Deleted')};
+ if(col==='tasks')await B.removeTask(pid,id);else{await B.remove(col,id);if(col==='papers'&&prev&&prev.public)await B.remove('publications',id)}toast('Deleted')};
 $('#dcancel').onclick=$('#dclose').onclick=()=>$('#dlg').close();
 
-/* ---------- starter + backup ---------- */
-async function starter(){const st=B.stamp(),base={createdBy:S.email,createdAt:st,updatedAt:st,updatedBy:S.email,members:[]};
- await B.add('projects',{...base,title:'PHAJ: chatbot justification audit',status:'Active',summary:'Blinded audit of how three chatbots respond when asked to justify antibiotic prescribing errors. Pilot done (144 replies); abstract for ADU-ICHS 2027.'});
- await B.add('projects',{...base,title:'Data Federalism in the Digital State',status:'Active',summary:'CDAIS Tech+Society fellowship: Federal Impact Assessment and the PFMS-SNA case study.'});
- await B.add('papers',{...base,title:'PHAJ pilot: conference abstract',type:'Conference abstract',status:'Submitted',venue:'ADU-ICHS 2027',coauthors:'Dr. Vijitha Arun, Dr. Karthika K',nextAction:'Confirm acceptance status'});
- await B.add('papers',{...base,title:'Data Federalism white paper',type:'White paper or report',status:'Drafting',venue:'CDAIS, Ashoka University'});
- await B.add('papers',{...base,title:'PFMS-SNA and temporal sovereignty (peer-reviewed paper)',type:'Journal article',status:'Idea'});
- await B.add('calls',{...base,name:'ADU-ICHS 2027',kind:'Conference',status:'Submitted',notes:'PHAJ pilot abstract'});
- toast('Added. Open Projects to add tasks.')}
+/* ---------- starter, backup, ics ---------- */
+async function starter(){const st=B.stamp(),base={createdBy:S.email,createdAt:st,updatedAt:st,updatedBy:S.email,members:[],tags:[]};
+ const p1=await B.add('projects',{...base,title:'PHAJ: chatbot justification audit',status:'Active',summary:'Blinded audit of how three chatbots respond when asked to justify antibiotic prescribing errors. Pilot done (144 replies); abstract for ADU-ICHS 2027.',tags:['health','llm']});
+ const p2=await B.add('projects',{...base,title:'Data Federalism in the Digital State',status:'Active',summary:'CDAIS Tech+Society fellowship: Federal Impact Assessment and the PFMS-SNA case study.',tags:['pfms','dpi']});
+ await B.add('papers',{...base,title:'PHAJ pilot: conference abstract',type:'Conference abstract',status:'Submitted',venue:'ADU-ICHS 2027',coauthors:'Dr. Vijitha Arun, Dr. Karthika K',nextAction:'Confirm acceptance status',projectId:p1||'',tags:['health','llm']});
+ await B.add('papers',{...base,title:'Data Federalism white paper',type:'White paper or report',status:'Drafting',venue:'CDAIS, Ashoka University',projectId:p2||'',tags:['pfms']});
+ await B.add('papers',{...base,title:'PFMS-SNA and temporal sovereignty (peer-reviewed paper)',type:'Journal article',status:'Idea',projectId:p2||'',tags:['pfms']});
+ await B.add('calls',{...base,name:'ADU-ICHS 2027',kind:'Conference',status:'Submitted',notes:'PHAJ pilot abstract',tags:['health']});
+ const t={status:'To do',assignee:S.email,due:'',notes:'',createdBy:S.email,createdAt:st,updatedAt:st,updatedBy:S.email};
+ if(p1){await B.addTask(p1,{...t,title:'Resolve the 24 rater disagreements (consensus)'});await B.addTask(p1,{...t,title:'Plan data and code release on OSF after acceptance'})}
+ if(p2){await B.addTask(p2,{...t,title:'Write pass conditions for the Indian FIA'});await B.addTask(p2,{...t,title:'File RTI for PFMS-SNA procedural documents'})}
+ toast('Added your current projects')}
 function backup(){const data={exported:new Date().toISOString(),...S.data,tasks:S.tasks};
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,1)],{type:'application/json'}));a.download=`research-desk-${today()}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+function ics(dl){const e=s=>String(s).replace(/\\/g,'\\\\').replace(/[,;]/g,m=>'\\'+m).replace(/\n/g,'\\n');const stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
+ const ev=dl.map((x,i)=>['BEGIN:VEVENT',`UID:desk-${x.d}-${i}@akpk.me`,`DTSTAMP:${stamp}`,`DTSTART;VALUE=DATE:${x.d.replace(/-/g,'')}`,`DTEND;VALUE=DATE:${addDays(x.d,1).replace(/-/g,'')}`,`SUMMARY:${e(x.k+': '+x.t)}`,`DESCRIPTION:${e((x.s?x.s+' – ':'')+'from Arun’s Research Desk')}`,'BEGIN:VALARM','TRIGGER:-P1D','ACTION:DISPLAY',`DESCRIPTION:${e(x.t)}`,'END:VALARM','END:VEVENT'].join('\r\n'));
+ const txt=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//akpk.me//Research Desk//EN','CALSCALE:GREGORIAN',...ev,'END:VCALENDAR'].join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/calendar'}));a.download=`desk-deadlines-${today()}.ics`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);toast('Downloaded. In Google Calendar: Settings → Import & export → Import.')}
 
 /* ---------- render / boot ---------- */
-function render(){tabs();({overview,papers,projects,phd,calls})[S.view]()}
-let unsub=[],tunsub={};
+const VIEWS={overview,review,papers,projects,reading,people,phd,calls,ideas};
+function render(){tabs();if(S.gq.trim())return searchView();(VIEWS[S.view]||overview)()}
+let unsub=[],tunsub={},rq=0;
+const soon=()=>{if(rq)return;rq=requestAnimationFrame(()=>{rq=0;render()})};
 function wire(){unsub.forEach(f=>f&&f());unsub=[];Object.values(tunsub).forEach(f=>f&&f());tunsub={};
- const cols=S.owner?['papers','projects','phd','calls']:['papers','projects'];
- cols.forEach(c=>unsub.push(B.watch(c,list=>{S.data[c]=list;if(c==='projects')syncTasks();render()})))}
+ const cols=S.owner?OWNER_COLS:['papers','projects'];
+ cols.forEach(c=>unsub.push(B.watch(c,list=>{S.data[c]=list;if(c==='projects')syncTasks();soon()})))}
 function syncTasks(){const ids=new Set(S.data.projects.map(p=>p.id));
  Object.keys(tunsub).forEach(id=>{if(!ids.has(id)){tunsub[id]&&tunsub[id]();delete tunsub[id];delete S.tasks[id]}});
- ids.forEach(id=>{if(!tunsub[id])tunsub[id]=B.watchTasks(id,ts=>{S.tasks[id]=ts;render()})})}
-function onUser(u,owner){
+ ids.forEach(id=>{if(!tunsub[id])tunsub[id]=B.watchTasks(id,ts=>{S.tasks[id]=ts;soon()})})}
+async function onUser(u,owner){
  if(!u){$('#app').hidden=true;$('#gate').hidden=false;unsub.forEach(f=>f&&f());unsub=[];return}
- S.user=u;S.email=u.email;S.owner=owner;if(owner)S.ownerEmail=u.email;
+ S.user=u;S.email=u.email;S.owner=owner;
  try{const v=sessionStorage.getItem('desk-view');if(v&&TABS().some(t=>t[0]===v))S.view=v}catch(e){}
  if(!TABS().some(t=>t[0]===S.view))S.view='overview';
  $('#gate').hidden=true;$('#app').hidden=false;$('#demobar').hidden=!DEMO;
  $('#who').innerHTML=`${u.photo?`<img src="${esc(u.photo)}" alt="" referrerpolicy="no-referrer">`:''}<span>${esc(u.email)}${owner?'':' · collaborator'}</span>`;
- wire();render()}
+ if(!owner)$('#gs').placeholder='Search';
+ await zotLoad();wire();render()}
 $('#signin').onclick=()=>B&&B.signIn();
 $('#signout').onclick=()=>B&&B.signOut();
 $('#theme').onclick=()=>{const n=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(e){}};

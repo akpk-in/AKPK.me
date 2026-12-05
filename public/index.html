@@ -273,6 +273,12 @@ footer a{color:#9cc4ec}footer a:hover{color:#fff}
 .bk-embed{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;min-height:620px}
 .bk-embed iframe{display:block;width:100%;height:700px;border:0}
 @media(max-width:600px){.bk-embed{margin:0 -8px}.bk-embed iframe{height:760px}}
+.pubs{list-style:none;padding:0;margin:0;border-top:2px solid var(--ink)}
+.pubs li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.pubs .py{font-family:'Literata',Georgia,serif;font-weight:600;color:var(--mute);font-variant-numeric:tabular-nums}
+.pubs .pt{font-weight:600;color:var(--ink);text-decoration:none}.pubs a.pt:hover{text-decoration:underline}
+.pubs .pa{display:block;color:var(--sub);font-size:15px;margin-top:2px}
+.pubs .pv{display:block;color:var(--mute);font-size:14px;font-style:italic}
 .ncards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
 .ncard{display:flex;flex-direction:column;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:22px;text-decoration:none;color:var(--ink);transition:border-color .2s,transform .2s}
 .ncard:hover{border-color:var(--link);transform:translateY(-2px);color:var(--ink)}
@@ -541,6 +547,12 @@ h2{font-size:28px}
 <div class="items" id="items"></div>
 </div>
 </div>
+</section>
+
+<section id="publications" class="wrap" hidden>
+<h2>Publications</h2>
+<p class="lead" style="margin-bottom:24px">Peer-reviewed papers, conference presentations and reports.</p>
+<ul class="pubs" id="pubs"></ul>
 </section>
 
 <section id="notes" class="tint" hidden>
@@ -1034,6 +1046,20 @@ fetch('/blog/posts.json').then((r) => (r.ok ? r.json() : [])).then((ps) => {
   $('#ncards').innerHTML = ps.slice(0, 3).map((p) => `<a class="ncard" href="${esc(p.url)}"><span class="nd">${esc(p.nice)} · ${esc(String(p.minutes))} min read</span><h3 lang="${esc(p.lang)}">${esc(p.title)}</h3><p lang="${esc(p.lang)}">${esc(p.summary)}</p></a>`).join('');
   $('#notes').hidden = false;
   $('#navBlog').setAttribute('href', '#notes');
+}).catch(() => {});
+/* publications: papers marked "Show on akpk.me" in the research desk (public summary only) */
+fetch('/__/firebase/init.json').then((r) => (r.ok ? r.json() : null)).then((cfg) => {
+  if (!cfg || !cfg.projectId) return null;
+  return fetch(`https://firestore.googleapis.com/v1/projects/${cfg.projectId}/databases/(default)/documents/publications?pageSize=200&key=${encodeURIComponent(cfg.apiKey || '')}`).then((r) => (r.ok ? r.json() : null));
+}).then((d) => {
+  const docs = (d && d.documents) || [];
+  const v = (doc, k) => ((doc.fields || {})[k] || {}).stringValue || '';
+  const ps = docs.map((x) => ({ title: v(x, 'title'), authors: v(x, 'authors'), venue: v(x, 'venue'), year: v(x, 'year'), type: v(x, 'type'), link: v(x, 'link') }))
+    .filter((p) => p.title).sort((a, b) => String(b.year).localeCompare(String(a.year)) || a.title.localeCompare(b.title));
+  if (!ps.length) return;
+  const safe = (u) => (/^https?:\/\//i.test(u) ? u : '');
+  $('#pubs').innerHTML = ps.map((p) => `<li><span class="py">${esc(p.year || '')}</span><div>${safe(p.link) ? `<a class="pt" href="${esc(safe(p.link))}" target="_blank" rel="noopener">${esc(p.title)}</a>` : `<span class="pt">${esc(p.title)}</span>`}<span class="pa">${esc(p.authors)}</span><span class="pv">${esc([p.venue, p.type].filter(Boolean).join(' · '))}</span></div></li>`).join('');
+  $('#publications').hidden = false;
 }).catch(() => {});
 routeHash();
 $('#yr').textContent = now.getFullYear();
