@@ -280,7 +280,7 @@ function demoBackend(){
 async function fireBackend(){
  const cfgRes=await fetch('/__/firebase/init.json');
  if(!cfgRes.ok)throw new Error('setup');
- const cfg=await cfgRes.json();cfg.authDomain=location.hostname==='localhost'?cfg.authDomain:location.hostname;
+ const cfg=await cfgRes.json();
  const [{initializeApp},A,F]=await Promise.all([import(SDK+'firebase-app.js'),import(SDK+'firebase-auth.js'),import(SDK+'firebase-firestore.js')]);
  const app=initializeApp(cfg),auth=A.getAuth(app),db=F.getFirestore(app);
  const prov=new A.GoogleAuthProvider();prov.setCustomParameters({prompt:'select_account'});
@@ -308,7 +308,7 @@ async function fireBackend(){
 
 /* ---------- ui helpers ---------- */
 let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)}
-function gateErr(e){const el=$('#gerr');el.hidden=false;el.textContent=e&&e.message==='setup'?'The desk is not connected to Firebase yet. Finish the setup steps, then reload.':'Sign-in did not complete. Please try again.';}
+function gateErr(e){const el=$('#gerr');el.hidden=false;el.textContent=e&&e.message==='setup'?'The desk is not connected to Firebase yet. Finish the setup steps, then reload.':'Sign-in did not complete'+(e&&e.code?' ('+e.code+')':'')+'. Please try again, or send this message to Arun.';}
 const projName=id=>(S.data.projects.find(p=>p.id===id)||{}).title||'';
 const match=(o,keys)=>!S.q||keys.some(k=>String(o[k]||'').toLowerCase().includes(S.q.toLowerCase()));
 const stagePill=s=>{const g={Accepted:'g',Published:'g',Offer:'g','Under review':'b',Submitted:'b',Applied:'b',Interview:'b',Revision:'a',Preparing:'a',Doing:'a',Rejected:'r',Missed:'r',Declined:'r'};return s?`<span class="pill ${g[s]||''}">${esc(s)}</span>`:''};
