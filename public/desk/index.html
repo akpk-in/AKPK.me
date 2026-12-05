@@ -418,7 +418,7 @@ async function zCollections(){if(S.zc)return S.zc;const c=await zfetch('collecti
 async function zItems(key){if(S.zitems[key])return S.zitems[key];const it=await zfetch(`collections/${encodeURIComponent(key)}/items/top?limit=50&sort=dateAdded&direction=desc`);
  S.zitems[key]=it.filter(x=>x.data&&!['attachment','note'].includes(x.data.itemType)).map(x=>{const d=x.data;const au=(d.creators||[]).map(c=>c.lastName||c.name).filter(Boolean);const y=(d.date||'').match(/\d{4}/);
   return{title:d.title||'(untitled)',authors:au.length>3?au.slice(0,3).join(', ')+' et al.':au.join(', '),year:y?y[0]:'',venue:d.publicationTitle||d.publisher||'',doi:d.DOI||'',link:d.url||(d.DOI?'https://doi.org/'+d.DOI:'')}});return S.zitems[key]}
-function zotSettings(){const z=S.zot||{};ED={col:'_zot'};$('#dtitle').textContent='Connect Zotero';$('#ddel').hidden=true;$('#dcal').hidden=true;
+function zotSettings(){const z=S.zot||{};ED={col:'_zot'};$('#dsave').textContent='Save';$('#dtitle').textContent='Connect Zotero';$('#ddel').hidden=true;$('#dcal').hidden=true;
  $('#dbody').innerHTML=`<div class="f w"><p style="font-size:14px;margin:0;color:var(--sub)">At zotero.org → Settings → Security → Applications: copy <b>Your user ID</b>, then click <b>Create new private key</b> with “Allow library access” ticked (read only is enough). Paste both here. The key is stored in your desk, and only your account can read it.</p></div>
  <div class="f"><label for="z_uid">Your user ID</label><input id="z_uid" value="${esc(z.userId)}" inputmode="numeric"></div><div class="f"><label for="z_key">Private key</label><input id="z_key" value="${esc(z.key)}" autocomplete="off"></div><div class="f w" id="z_msg"></div>`;
  $('#dlg').showModal()}
@@ -444,7 +444,7 @@ function bindOpen(){$('#main').querySelectorAll('[data-o]').forEach(b=>b.onclick
 function overview(){const dl=deadlines(),late=dl.filter(x=>days(x.d)<0),soon=dl.filter(x=>days(x.d)>=0&&days(x.d)<=60),later=dl.filter(x=>days(x.d)>60);OPEN=[];
  const all=OWNER_COLS.reduce((a,c)=>a+S.data[c].length,0);
  let h=`<div class="head"><h2>${S.owner?'Overview':'Shared with you'}</h2>${dl.length?'<button class="btn small" type="button" id="ics">Download all deadlines (.ics)</button>':''}</div>`;
- if(!all&&S.owner){h+=`<div class="empty">Your desk is empty.<br><button class="btn pri" type="button" id="starter">Add my current projects as a start</button><br><span class="hint">Adds PHAJ and Data Federalism with a few open tasks. You can edit or delete them.</span></div>`;$('#main').innerHTML=h;$('#starter').onclick=starter;return}
+ if(!all&&S.owner){h+=`<div class="empty">Your desk is empty.<br><button class="btn pri" type="button" id="starter">Add my current projects as a start</button><br><span class="hint">Adds PHAJ and Data Federalism with a few open tasks. You can edit or delete them.</span><br><button class="btn" type="button" id="imp0">Import from file</button></div>`;$('#main').innerHTML=h;$('#starter').onclick=starter;$('#imp0').onclick=importPick;return}
  if(!all){h+=`<div class="empty">Nothing has been shared with ${esc(S.email)} yet.<br>Ask Arun to add this email to a project.</div>`;$('#main').innerHTML=h;return}
  h+=`<div class="ov"><div class="dl">`;
  if(!dl.length)h+='<p class="mute" style="margin-top:14px">No upcoming deadlines.</p>';
@@ -458,9 +458,9 @@ function overview(){const dl=deadlines(),late=dl.filter(x=>days(x.d)<0),soon=dl.
  if(S.owner){h+=block('PhD applications',S.data.phd,'status',PHD_STATUS);h+=block('Supervisors and contacts',S.data.people,'status',PEOPLE_STATUS);h+=block('Reading',S.data.reading,'status',READ_STATUS);h+=block('Calls and fellowships',S.data.calls,'status',CALL_STATUS)}
  const open=Object.values(S.tasks).flat().filter(t=>t.status!=='Done'&&(S.owner||t.assignee===S.email)).length;
  h+=`<div class="sumc"><h3>Projects</h3><div class="kv"><span>Active <b>${S.data.projects.filter(p=>(p.status||'Active')==='Active').length}</b></span><span>Open tasks${S.owner?'':' for you'} <b>${open}</b></span></div></div>`;
- if(S.owner)h+=`<p><button class="btn small" type="button" id="backup">Download a backup (JSON)</button></p>`;
+ if(S.owner)h+=`<p style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn small" type="button" id="backup">Download a backup (JSON)</button><button class="btn small" type="button" id="imp">Import from file</button></p>`;
  h+=`</div></div>`;$('#main').innerHTML=h;bindOpen();
- const bk=$('#backup');if(bk)bk.onclick=backup;const ic=$('#ics');if(ic)ic.onclick=()=>ics(dl)}
+ const bk=$('#backup');if(bk)bk.onclick=backup;const im=$('#imp');if(im)im.onclick=importPick;const ic=$('#ics');if(ic)ic.onclick=()=>ics(dl)}
 
 /* ---------- weekly review ---------- */
 function review(){OPEN=[];const t=today(),wk=Date.now()-7*864e5,dl=deadlines();
@@ -609,7 +609,7 @@ function bindSearch(){const q=$('#q');if(!q)return;q.oninput=()=>{S.q=q.value;co
 let ED=null;
 function edit(col,item,pid,pre,fromIdea){if(!item&&col!=='tasks'&&!S.owner)return;const sc=SCHEMA[col],isNew=!item,v=item||{...(pre||{})};
  const canAll=S.owner||(col==='tasks');const canDel=!isNew&&(S.owner||(col==='tasks'&&v.createdBy===S.email));
- ED={col,id:isNew?null:v.id,pid,fromIdea,prev:isNew?{}:{...v}};
+ ED={col,id:isNew?null:v.id,pid,fromIdea,prev:isNew?{}:{...v}};$('#dsave').textContent='Save';
  $('#dtitle').textContent=(isNew?'New ':'Edit ')+sc.one;
  const members=col==='tasks'?((byId('projects',pid)||{}).members||[]):[];
  $('#dbody').innerHTML=sc.fields.filter(f=>!(f.owner&&!S.owner)).map(f=>{const id='f_'+f.k,dis=!canAll&&!f.c?' disabled':'',val=v[f.k];let input;
@@ -642,6 +642,7 @@ async function syncPublication(id,v,prev){if(!S.owner||!id)return;const show=v.p
  if(show)await B.setDoc('publications',id,{title:v.title||'',authors:v.authors||['Arun Kumar P K',v.coauthors].filter(Boolean).join(', '),venue:v.venue||'',year:v.year||'',type:v.type||'',status:v.status,link:v.link||''});
  else if(prev&&prev.public&&['Accepted','Published'].includes(prev.status))await B.remove('publications',id)}
 $('#dform').onsubmit=async e=>{e.preventDefault();
+ if(ED.col==='_import'){const b=$('#dsave');b.disabled=true;try{const n=await runImport();$('#dlg').close();toast(`Imported ${n} items`)}finally{b.disabled=false;b.textContent='Save';IMP=null}return}
  if(ED.col==='_zot'){const uid=$('#z_uid').value.trim(),key=$('#z_key').value.trim();if(!uid||!key){$('#z_msg').textContent='Enter both.';return}
   const old=S.zot;S.zot={userId:uid,key};S.zc=null;S.zitems={};$('#z_msg').textContent='Checking with Zotero…';
   try{const c=await zCollections();await B.setMeta('zotero',{userId:uid,key});$('#dlg').close();toast(`Zotero connected: ${c.length} collection${c.length===1?'':'s'}`);render()}catch(x){S.zot=old;$('#z_msg').innerHTML='<span class="err">Zotero did not accept that user ID and key. Check both, and that the key allows library access.</span>'}return}
@@ -660,6 +661,31 @@ $('#ddel').onclick=async()=>{const {col,id,pid,prev}=ED;const b=$('#ddel');
  b.dataset.sure='';b.textContent='Delete';$('#dlg').close();
  if(col==='tasks')await B.removeTask(pid,id);else{await B.remove(col,id);if(col==='papers'&&prev&&prev.public)await B.remove('publications',id)}toast('Deleted')};
 $('#dcancel').onclick=$('#dclose').onclick=()=>$('#dlg').close();
+$('#dlg').addEventListener('close',()=>{$('#dsave').textContent='Save'});
+
+/* ---------- import ---------- */
+const norm=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+let IMP=null;
+function importPick(){const i=document.createElement('input');i.type='file';i.accept='.json,application/json';
+ i.onchange=async()=>{const file=i.files[0];if(!file)return;let d;try{d=JSON.parse(await file.text())}catch(e){toast('That file is not valid JSON');return}
+  if(!d||d.format!=='akpk-desk-import'){toast('That is not a desk import file');return}
+  const havePhd=new Set(S.data.phd.map(p=>norm(p.university)+'|'+norm(p.programme))),havePeople=new Set(S.data.people.map(p=>norm(p.name))),haveCalls=new Set(S.data.calls.map(c=>norm(c.name)));
+  const phd=(d.phd||[]).filter(p=>p.university&&!havePhd.has(norm(p.university)+'|'+norm(p.programme)));
+  const people=(d.people||[]).filter(p=>p.name&&!havePeople.has(norm(p.name)));
+  const calls=(d.calls||[]).filter(c=>c.name&&!haveCalls.has(norm(c.name)));
+  const skip=(d.phd||[]).length+(d.people||[]).length+(d.calls||[]).length-phd.length-people.length-calls.length;
+  IMP={phd,people,calls,all:d};ED={col:'_import'};$('#dtitle').textContent='Import from file';$('#ddel').hidden=true;$('#dcal').hidden=true;
+  $('#dbody').innerHTML=`<div class="f w"><p style="margin:0 0 8px">This will add:</p><ul style="margin:0 0 8px;padding-left:20px"><li><b>${phd.length}</b> PhD programmes</li><li><b>${people.length}</b> people (linked to their programmes)</li><li><b>${calls.length}</b> fellowships and scholarships (Calls)</li></ul>${skip?`<p class="hint" style="font-size:13px">${skip} item${skip===1?' is':'s are'} already in your desk and will be skipped.</p>`:''}<p class="hint" style="font-size:13px">Everything is added as Watching / Not contacted / Considering, so nothing shows as overdue. You can edit or delete any item afterwards.</p><div id="impmsg"></div></div>`;
+  $('#dsave').textContent='Import';$('#dlg').showModal()};
+ i.click()}
+async function runImport(){const {phd,people,calls,all}=IMP;const st=B.stamp(),base={createdBy:S.email,createdAt:st,updatedAt:st,updatedBy:S.email};
+ const clean=o=>{const x={...o};Object.keys(x).forEach(k=>{if(k.startsWith('_'))delete x[k]});return x};
+ const keyToId={};S.data.phd.forEach(p=>{const src=(all.phd||[]).find(q=>norm(q.university)+'|'+norm(q.programme)===norm(p.university)+'|'+norm(p.programme));if(src)keyToId[src._key]=p.id});
+ const total=phd.length+people.length+calls.length;let n=0;const msg=$('#impmsg');const tick=()=>{n++;if(msg)msg.textContent=`Adding… ${n} of ${total}`};
+ for(const p of phd){const id=await B.add('phd',{...clean(p),...base});if(id)keyToId[p._key]=id;tick()}
+ for(const p of people){await B.add('people',{...clean(p),phdId:keyToId[p._phd]||'',...base});tick()}
+ for(const c of calls){await B.add('calls',{...clean(c),...base});tick()}
+ return n}
 
 /* ---------- starter, backup, ics ---------- */
 async function starter(){const st=B.stamp(),base={createdBy:S.email,createdAt:st,updatedAt:st,updatedBy:S.email,members:[],tags:[]};
